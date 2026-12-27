@@ -1,0 +1,24 @@
+{
+  "recorded_utc": "2026-12-26T23:19:59+00:00",
+  "status": "exploratory, run after the test results were seen",
+  "price": {
+    "top_5_dates_share_of_squared_error": 0.4448340869968967,
+    "top_5_dates": [
+      "2020-02-05",
+      "2020-03-06",
+      "2020-01-06",
+      "2021-03-08",
+      "2021-02-04"
+    ]
+  },
+  "hedge": {
+    "top_5_dates_share_of_squared_error": 0.5875257789159148,
+    "top_5_dates": [
+      "2020-01-06",
+      "2020-02-05",
+      "2020-03-06",
+      "2020-04-06",
+      "2021-01-05"
+    ]
+  }
+}

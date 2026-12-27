@@ -1,0 +1,160 @@
+{
+  "title": "CovarianceLab confirmatory protocol",
+  "run": "research",
+  "frozen_utc": "2026-12-26T22:01:28+00:00",
+  "primary_hypothesis": "Derivative-specific shrinkage (ds_combined) has lower pricing RMSE than BOTH Ledoit-Wolf constant-correlation shrinkage (lw_cc) and the strongest conventional estimator (dcc).",
+  "primary_comparisons": [
+    {
+      "id": "P1",
+      "a": "ds_combined",
+      "b": "lw_cc"
+    },
+    {
+      "id": "P2",
+      "a": "ds_combined",
+      "b": "dcc"
+    }
+  ],
+  "primary_metric": "log ratio of pricing RMSE against independent reference prices, averaged with equal weight over core cells and payoff families",
+  "families": [
+    "exchange_within",
+    "exchange_across",
+    "spread",
+    "basket_equal",
+    "basket_concentrated"
+  ],
+  "excluded_families": {
+    "call": "negative control: target preserves variances",
+    "worst_of": "optional extension, exploratory"
+  },
+  "primary_cells": "stage == core",
+  "practical_threshold": 0.05,
+  "test": "paired bootstrap of replicates within cells; one-sided alpha = 0.05 for each comparison. Both must pass (intersection-union), so no multiplicity correction is needed for the primary claim.",
+  "decision_rule": {
+    "supported": "both p_improve < 0.05 and both point improvements >= threshold",
+    "small": "both p_improve < 0.05 but at least one improvement below threshold",
+    "not supported": "otherwise"
+  },
+  "secondary": [
+    {
+      "id": "S1",
+      "claim": "RMT alone improves pricing",
+      "a": "abl_100",
+      "b": "abl_000"
+    },
+    {
+      "id": "S2",
+      "claim": "Kalman alone improves pricing",
+      "a": "abl_010",
+      "b": "abl_000"
+    },
+    {
+      "id": "S3",
+      "claim": "Derivative weighting alone improves pricing (factor target)",
+      "a": "abl_001",
+      "b": "abl_000"
+    },
+    {
+      "id": "S4",
+      "claim": "Full pipeline beats best single component",
+      "a": "abl_111",
+      "b": "abl_100"
+    },
+    {
+      "id": "S5",
+      "claim": "Full pipeline beats strongest conventional",
+      "a": "abl_111",
+      "b": "dcc"
+    },
+    {
+      "id": "S6",
+      "claim": "Kalman factor model beats EWMA in dynamic regimes",
+      "a": "kalman_factor",
+      "b": "ewma",
+      "regimes": [
+        "tv_factor_vol",
+        "corr_switch",
+        "shock"
+      ]
+    },
+    {
+      "id": "S7",
+      "claim": "Kalman factor model beats DCC-GARCH in dynamic regimes",
+      "a": "kalman_factor",
+      "b": "dcc",
+      "regimes": [
+        "tv_factor_vol",
+        "corr_switch",
+        "shock"
+      ]
+    },
+    {
+      "id": "S8",
+      "claim": "Hedge-sensitive beats price-sensitive intensity",
+      "a": "ds_hedge",
+      "b": "ds_price"
+    },
+    {
+      "id": "S9",
+      "claim": "Direct GARCH beats DCC-GARCH in dynamic regimes",
+      "a": "direct_garch",
+      "b": "dcc",
+      "regimes": [
+        "tv_factor_vol",
+        "corr_switch",
+        "shock"
+      ]
+    },
+    {
+      "id": "S10",
+      "claim": "Derivative-specific lowers hedging RMSE vs Ledoit-Wolf",
+      "a": "ds_combined",
+      "b": "lw_cc",
+      "metric": "hedging"
+    },
+    {
+      "id": "S11",
+      "claim": "Derivative-specific lowers hedging RMSE vs strongest conventional",
+      "a": "ds_combined",
+      "b": "dcc",
+      "metric": "hedging"
+    },
+    {
+      "id": "S12",
+      "claim": "Full pipeline lowers hedging RMSE vs strongest conventional",
+      "a": "abl_111",
+      "b": "dcc",
+      "metric": "hedging"
+    }
+  ],
+  "secondary_correction": "Holm across all secondary comparisons, alpha = 0.05",
+  "equivalence": "TOST within +/- threshold reported for every comparison; non-rejection is not equivalence",
+  "sensitivity": [
+    "each regime left out in turn",
+    "results by regime, N and family"
+  ],
+  "hedging_metric": "RMSE of terminal hedging P&L, daily rebalancing, zero cost, core cells, families as above, identical paths and premiums",
+  "selection": {
+    "recorded_utc": "2026-12-26T22:00:52+00:00",
+    "data": "validation split, core stage",
+    "criterion": "mean log pricing RMSE",
+    "options": {
+      "ewma_lambda": 0.99,
+      "combined_alpha": 0.75,
+      "kalman_block": 10,
+      "jackknife_blocks": 20,
+      "cv_folds": 5
+    },
+    "strongest_conventional": "dcc",
+    "derivative_specific": "ds_combined",
+    "best_individual_component": "abl_100"
+  },
+  "replications": {
+    "train": 60,
+    "validation": 60,
+    "test": 200
+  },
+  "master_seed": 20261226,
+  "bootstrap_draws": 5000,
+  "exploratory": "everything not listed above, including windows and contracts stages"
+}

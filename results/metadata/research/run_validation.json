@@ -1,0 +1,212 @@
+{
+  "run": "research",
+  "split": "validation",
+  "tag": "validation",
+  "started_utc": "2026-12-26T21:45:38+00:00",
+  "finished_utc": "2026-12-26T22:00:51+00:00",
+  "wall_seconds": 912.6760099999956,
+  "cells_run_now": 36,
+  "cells_total": 36,
+  "replications": 60,
+  "master_seed": 20261226,
+  "seed_rule": "SeedSequence([master_seed, split id, crc32(cell key), crc32(rep)])",
+  "estimators": [
+    "sample",
+    "diagonal",
+    "lw_identity",
+    "lw_cc",
+    "nls",
+    "ewma",
+    "factor_pca",
+    "dcc",
+    "direct_garch",
+    "rmt_clip",
+    "factor_mp",
+    "factor_mp_clean",
+    "frob_jack",
+    "ds_price",
+    "ds_price_cv",
+    "ds_hedge",
+    "ds_combined",
+    "ds_book",
+    "factor_ewma",
+    "kalman_factor",
+    "abl_000",
+    "abl_001",
+    "abl_010",
+    "abl_011",
+    "abl_100",
+    "abl_101",
+    "abl_110",
+    "abl_111",
+    "ewma@ewma_lambda=0.97",
+    "ewma@ewma_lambda=0.99",
+    "ds_combined@combined_alpha=0.25",
+    "ds_combined@combined_alpha=0.75",
+    "kalman_factor@kalman_block=1",
+    "kalman_factor@kalman_block=10"
+  ],
+  "hedge_estimators": [
+    "sample",
+    "lw_cc",
+    "nls",
+    "factor_pca",
+    "ewma",
+    "dcc",
+    "direct_garch",
+    "kalman_factor",
+    "ds_combined",
+    "abl_111"
+  ],
+  "options": {},
+  "monte_carlo": {
+    "paths": 4096,
+    "reference_paths": 32768
+  },
+  "config": {
+    "name": "research",
+    "master_seed": 20261226,
+    "workers": 10,
+    "chunk": 10,
+    "replications": {
+      "train": 60,
+      "validation": 60,
+      "test": 200
+    },
+    "monte_carlo": {
+      "paths": 4096,
+      "reference_paths": 32768
+    },
+    "stages": {
+      "core": {
+        "n": [
+          10,
+          25,
+          50,
+          100
+        ],
+        "T": [
+          252
+        ],
+        "regimes": [
+          "independent",
+          "constant_corr",
+          "sector_block",
+          "factor",
+          "high_corr_pairs",
+          "student_t",
+          "tv_factor_vol",
+          "corr_switch",
+          "shock"
+        ],
+        "hedge": true
+      },
+      "windows": {
+        "n": [
+          25,
+          100
+        ],
+        "T": [
+          126,
+          504
+        ],
+        "regimes": [
+          "sector_block",
+          "factor",
+          "tv_factor_vol",
+          "corr_switch"
+        ]
+      },
+      "contracts": {
+        "n": [
+          25
+        ],
+        "T": [
+          252
+        ],
+        "H": [
+          21,
+          126
+        ],
+        "m": [
+          0.9,
+          1.1
+        ],
+        "regimes": [
+          "sector_block",
+          "factor",
+          "tv_factor_vol",
+          "corr_switch"
+        ]
+      }
+    },
+    "analysis": {
+      "bootstrap_draws": 5000,
+      "margin": 0.05
+    }
+  },
+  "config_sha256": "893e07680e692e79022cf775c594c124ba708484878bd09222f101e17e4ead63",
+  "source_sha256": "6b8cccfe9ecf94c0a9e9c2ae201da505f31e8fc02aca3aa71fc1dbacef1f87f3",
+  "data_source": "synthetic (covariancelab.simulation)",
+  "boundaries": "estimation window = days [0,T); evaluation = days [T,T+H)",
+  "cpu_seconds_by_cell": {
+    "core_independent_n100_T252_H63_m1": 445.3087776999455,
+    "core_constant_corr_n100_T252_H63_m1": 450.70204179995926,
+    "core_sector_block_n100_T252_H63_m1": 455.7999468999333,
+    "core_factor_n100_T252_H63_m1": 471.5918957000249,
+    "core_high_corr_pairs_n100_T252_H63_m1": 490.6350370000582,
+    "core_student_t_n100_T252_H63_m1": 454.72321929992177,
+    "core_tv_factor_vol_n100_T252_H63_m1": 411.80083519994514,
+    "core_corr_switch_n100_T252_H63_m1": 397.6646825000644,
+    "core_shock_n100_T252_H63_m1": 416.44262470002286,
+    "core_independent_n50_T252_H63_m1": 244.58843380003236,
+    "core_constant_corr_n50_T252_H63_m1": 226.6396588999778,
+    "core_sector_block_n50_T252_H63_m1": 247.72685320005985,
+    "core_factor_n50_T252_H63_m1": 276.2701533000218,
+    "core_high_corr_pairs_n50_T252_H63_m1": 306.6774490000098,
+    "core_student_t_n50_T252_H63_m1": 297.27885020000394,
+    "core_tv_factor_vol_n50_T252_H63_m1": 294.6787178000086,
+    "core_corr_switch_n50_T252_H63_m1": 303.8339696000912,
+    "core_shock_n50_T252_H63_m1": 283.01180580008077,
+    "core_independent_n25_T252_H63_m1": 158.1960521999863,
+    "core_constant_corr_n25_T252_H63_m1": 170.80214300006628,
+    "core_sector_block_n25_T252_H63_m1": 178.97947660007048,
+    "core_factor_n25_T252_H63_m1": 178.95449220010778,
+    "core_high_corr_pairs_n25_T252_H63_m1": 175.63261929998407,
+    "core_student_t_n25_T252_H63_m1": 163.40356459998293,
+    "core_tv_factor_vol_n25_T252_H63_m1": 157.55348239996238,
+    "core_corr_switch_n25_T252_H63_m1": 149.7111961999326,
+    "core_shock_n25_T252_H63_m1": 144.19344060006551,
+    "core_independent_n10_T252_H63_m1": 117.49890579993371,
+    "core_constant_corr_n10_T252_H63_m1": 126.3429085999378,
+    "core_sector_block_n10_T252_H63_m1": 127.3716821000562,
+    "core_factor_n10_T252_H63_m1": 131.43985729996348,
+    "core_high_corr_pairs_n10_T252_H63_m1": 131.571320499992,
+    "core_student_t_n10_T252_H63_m1": 126.51496250001946,
+    "core_tv_factor_vol_n10_T252_H63_m1": 114.9463323999662,
+    "core_corr_switch_n10_T252_H63_m1": 104.8767591000651,
+    "core_shock_n10_T252_H63_m1": 99.76240169996163
+  },
+  "output": "results\\raw\\research\\validation",
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "logical_cpus": 12,
+    "packages": {
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "arch": "9.0.0",
+      "numba": "0.68.1",
+      "matplotlib": "3.11.2",
+      "plotly": "7.3.0",
+      "streamlit": "1.69.0",
+      "pyarrow": "26.0.1",
+      "covariancelab": "0.1.0"
+    },
+    "git_commit": "48137330e1a6e769c20ce7d43f3db913a43e3f490cba000e5d3a668bac26a2e2",
+    "git_dirty": true
+  }
+}

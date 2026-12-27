@@ -1,0 +1,153 @@
+{
+  "run": "historical_sample",
+  "finished_utc": "2026-12-26T22:03:04+00:00",
+  "wall_seconds": 87.51636040001176,
+  "config": {
+    "name": "historical",
+    "start": "2009-06-01",
+    "end": "2026-12-01",
+    "window": 252,
+    "horizon": 63,
+    "step": 21,
+    "reestimate_every": 21,
+    "workers": 6,
+    "max_missing": 0.01,
+    "periods": {
+      "development": [
+        "2010-06-01",
+        "2015-12-31"
+      ],
+      "validation": [
+        "2016-01-01",
+        "2019-12-31"
+      ],
+      "test": [
+        "2020-01-01",
+        "2026-12-01"
+      ]
+    },
+    "analysis": {
+      "bootstrap_draws": 5000,
+      "margin": 0.05,
+      "block_dates": 6
+    },
+    "universe": {
+      "Technology": [
+        "AAPL",
+        "MSFT",
+        "INTC",
+        "CSCO",
+        "ORCL"
+      ],
+      "Financials": [
+        "JPM",
+        "BAC",
+        "WFC",
+        "GS",
+        "AXP"
+      ],
+      "HealthCare": [
+        "JNJ",
+        "PFE",
+        "MRK",
+        "UNH",
+        "ABT"
+      ],
+      "Energy": [
+        "XOM",
+        "CVX",
+        "COP",
+        "SLB",
+        "EOG"
+      ],
+      "Staples": [
+        "PG",
+        "KO",
+        "PEP",
+        "WMT",
+        "COST"
+      ],
+      "Discretionary": [
+        "HD",
+        "MCD",
+        "NKE",
+        "LOW",
+        "SBUX"
+      ],
+      "Industrials": [
+        "CAT",
+        "HON",
+        "UNP",
+        "GE",
+        "MMM"
+      ],
+      "Utilities": [
+        "DUK",
+        "SO",
+        "NEE",
+        "AEP",
+        "D"
+      ],
+      "Communication": [
+        "T",
+        "VZ",
+        "CMCSA",
+        "DIS",
+        "EA"
+      ],
+      "Materials": [
+        "APD",
+        "SHW",
+        "ECL",
+        "NEM",
+        "FCX"
+      ]
+    },
+    "_path": "historical.yaml",
+    "_sha256": "b0f6f17b514fd5ea2bba1a723ad362f44bedc830dc380b9daa46366ba663420b"
+  },
+  "data": {
+    "source": "bundled SYNTHETIC sample",
+    "generator": "covariancelab.simulation.simulate('tv_factor_vol')",
+    "seed": 77
+  },
+  "returns": {
+    "rows": 1500,
+    "assets": 20,
+    "first": "2015-01-05",
+    "last": "2020-10-02"
+  },
+  "start_dates": 57,
+  "dates_by_period": {
+    "development": 15,
+    "test": 19,
+    "validation": 16
+  },
+  "protocol_sha256": "b6d0b36cc688f09664c94759b032ccc65a8a6464e245e7a645c18ce52a7e0634",
+  "random_seeds": {
+    "bootstrap": 0
+  },
+  "source_sha256": "6b8cccfe9ecf94c0a9e9c2ae201da505f31e8fc02aca3aa71fc1dbacef1f87f3",
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "logical_cpus": 12,
+    "packages": {
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "arch": "9.0.0",
+      "numba": "0.68.1",
+      "matplotlib": "3.11.2",
+      "plotly": "7.3.0",
+      "streamlit": "1.69.0",
+      "pyarrow": "26.0.1",
+      "covariancelab": "0.1.0"
+    },
+    "git_commit": "48137330e1a6e769c20ce7d43f3db913a43e3f490cba000e5d3a668bac26a2e2",
+    "git_dirty": true
+  },
+  "labels": "contracts are synthetic; no market option prices were used"
+}

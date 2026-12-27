@@ -1,0 +1,27 @@
+{
+  "analysed_utc": "2026-12-26T23:37:47+00:00",
+  "protocol_sha256": "9e898f42472d182a04ab38a033c31f174fd2051860889a66fcc544af9daeb382",
+  "primary_verdict": "small",
+  "derivative_specific": "ds_combined",
+  "strongest_conventional": "direct_garch",
+  "best_estimator_on_test_exploratory": "ds_combined",
+  "pricing_hedging_rank_correlation": 0.6363636363636362,
+  "tables": [
+    "ablation.csv",
+    "all_estimators.csv",
+    "covariance_losses.csv",
+    "explanation_cells.csv",
+    "explanation_regressions.csv",
+    "first_order.csv",
+    "frobenius_vs_pricing.csv",
+    "hedging_comparisons.csv",
+    "hedging_summary.csv",
+    "pricing_summary.csv",
+    "pricing_vs_hedging.csv",
+    "primary.csv",
+    "score_by_regime.csv",
+    "secondary.csv",
+    "sensitivity.csv",
+    "validation_ranking.csv"
+  ]
+}

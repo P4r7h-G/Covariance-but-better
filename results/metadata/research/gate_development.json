@@ -1,0 +1,68 @@
+{
+  "recorded_utc": "2026-12-26T21:40:59+00:00",
+  "data": "train split only",
+  "benchmark": "lw_cc",
+  "effect_unit": "percent change in pooled pricing RMSE (negative = better than lw_cc)",
+  "pooled": {
+    "sample": [
+      -2.59,
+      -3.16,
+      -2.02
+    ],
+    "diagonal": [
+      218.15,
+      214.12,
+      224.45
+    ],
+    "lw_identity": [
+      5.47,
+      4.8,
+      6.2
+    ],
+    "frob_jack": [
+      -0.98,
+      -1.05,
+      -0.91
+    ],
+    "nls": [
+      11.19,
+      10.38,
+      12.06
+    ],
+    "ds_price": [
+      -6.45,
+      -6.92,
+      -5.99
+    ],
+    "ds_price_cv": [
+      -6.0,
+      -6.49,
+      -5.51
+    ],
+    "ds_hedge": [
+      -6.74,
+      -7.19,
+      -6.27
+    ],
+    "ds_combined": [
+      -7.98,
+      -8.37,
+      -7.6
+    ],
+    "ds_book": [
+      -7.78,
+      -8.14,
+      -7.46
+    ],
+    "oracle_lambda_price": [
+      -15.89,
+      -16.39,
+      -15.4
+    ],
+    "oracle_lambda_frob": [
+      1.37,
+      1.16,
+      1.57
+    ]
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "run": "research",
+  "split": "test",
+  "tag": "test",
+  "started_utc": "2026-12-26T22:01:35+00:00",
+  "finished_utc": "2026-12-26T23:07:49+00:00",
+  "wall_seconds": 3974.4072366000037,
+  "cells_run_now": 68,
+  "cells_total": 68,
+  "replications": 200,
+  "master_seed": 20261226,
+  "seed_rule": "SeedSequence([master_seed, split id, crc32(cell key), crc32(rep)])",
+  "estimators": [
+    "sample",
+    "diagonal",
+    "lw_identity",
+    "lw_cc",
+    "nls",
+    "ewma",
+    "factor_pca",
+    "dcc",
+    "direct_garch",
+    "rmt_clip",
+    "factor_mp",
+    "factor_mp_clean",
+    "frob_jack",
+    "ds_price",
+    "ds_price_cv",
+    "ds_hedge",
+    "ds_combined",
+    "ds_book",
+    "factor_ewma",
+    "kalman_factor",
+    "abl_000",
+    "abl_001",
+    "abl_010",
+    "abl_011",
+    "abl_100",
+    "abl_101",
+    "abl_110",
+    "abl_111"
+  ],
+  "hedge_estimators": [
+    "sample",
+    "lw_cc",
+    "nls",
+    "factor_pca",
+    "ewma",
+    "dcc",
+    "direct_garch",
+    "kalman_factor",
+    "ds_combined",
+    "abl_111"
+  ],
+  "options": {
+    "ewma_lambda": 0.99,
+    "combined_alpha": 0.75,
+    "kalman_block": 10,
+    "jackknife_blocks": 20,
+    "cv_folds": 5
+  },
+  "monte_carlo": {
+    "paths": 4096,
+    "reference_paths": 32768
+  },
+  "config": {
+    "name": "research",
+    "master_seed": 20261226,
+    "workers": 10,
+    "chunk": 10,
+    "replications": {
+      "train": 60,
+      "validation": 60,
+      "test": 200
+    },
+    "monte_carlo": {
+      "paths": 4096,
+      "reference_paths": 32768
+    },
+    "stages": {
+      "core": {
+        "n": [
+          10,
+          25,
+          50,
+          100
+        ],
+        "T": [
+          252
+        ],
+        "regimes": [
+          "independent",
+          "constant_corr",
+          "sector_block",
+          "factor",
+          "high_corr_pairs",
+          "student_t",
+          "tv_factor_vol",
+          "corr_switch",
+          "shock"
+        ],
+        "hedge": true
+      },
+      "windows": {
+        "n": [
+          25,
+          100
+        ],
+        "T": [
+          126,
+          504
+        ],
+        "regimes": [
+          "sector_block",
+          "factor",
+          "tv_factor_vol",
+          "corr_switch"
+        ]
+      },
+      "contracts": {
+        "n": [
+          25
+        ],
+        "T": [
+          252
+        ],
+        "H": [
+          21,
+          126
+        ],
+        "m": [
+          0.9,
+          1.1
+        ],
+        "regimes": [
+          "sector_block",
+          "factor",
+          "tv_factor_vol",
+          "corr_switch"
+        ]
+      }
+    },
+    "analysis": {
+      "bootstrap_draws": 5000,
+      "margin": 0.05
+    }
+  },
+  "config_sha256": "893e07680e692e79022cf775c594c124ba708484878bd09222f101e17e4ead63",
+  "source_sha256": "6b8cccfe9ecf94c0a9e9c2ae201da505f31e8fc02aca3aa71fc1dbacef1f87f3",
+  "data_source": "synthetic (covariancelab.simulation)",
+  "boundaries": "estimation window = days [0,T); evaluation = days [T,T+H)",
+  "cpu_seconds_by_cell": {
+    "core_independent_n100_T252_H63_m1": 1514.6019848000142,
+    "core_constant_corr_n100_T252_H63_m1": 1244.5072175999521,
+    "core_sector_block_n100_T252_H63_m1": 1261.2747722997447,
+    "core_factor_n100_T252_H63_m1": 1293.5635491999565,
+    "core_high_corr_pairs_n100_T252_H63_m1": 1273.7462369001005,
+    "core_student_t_n100_T252_H63_m1": 1253.821779800055,
+    "core_tv_factor_vol_n100_T252_H63_m1": 1554.0353608001024,
+    "core_corr_switch_n100_T252_H63_m1": 1285.363477300154,
+    "core_shock_n100_T252_H63_m1": 1242.3189893000526,
+    "windows_sector_block_n100_T126_H63_m1": 747.0530814999947,
+    "windows_sector_block_n100_T504_H63_m1": 859.4539971000631,
+    "windows_factor_n100_T126_H63_m1": 738.4846860998659,
+    "windows_factor_n100_T504_H63_m1": 845.7115355000715,
+    "windows_tv_factor_vol_n100_T126_H63_m1": 712.4241511999862,
+    "windows_tv_factor_vol_n100_T504_H63_m1": 822.8668121999945,
+    "windows_corr_switch_n100_T126_H63_m1": 701.6397202000371,
+    "windows_corr_switch_n100_T504_H63_m1": 802.0843097998877,
+    "core_independent_n50_T252_H63_m1": 722.4069337000255,
+    "core_constant_corr_n50_T252_H63_m1": 767.7007265998982,
+    "core_sector_block_n50_T252_H63_m1": 719.4430554999271,
+    "core_factor_n50_T252_H63_m1": 716.9223208000767,
+    "core_high_corr_pairs_n50_T252_H63_m1": 690.0473906998523,
+    "core_student_t_n50_T252_H63_m1": 703.1336469000089,
+    "core_tv_factor_vol_n50_T252_H63_m1": 652.7365001001162,
+    "core_corr_switch_n50_T252_H63_m1": 670.2642306999769,
+    "core_shock_n50_T252_H63_m1": 675.9094787000795,
+    "core_independent_n25_T252_H63_m1": 441.8025414000149,
+    "core_constant_corr_n25_T252_H63_m1": 446.0429430001532,
+    "core_sector_block_n25_T252_H63_m1": 462.73192859999835,
+    "core_factor_n25_T252_H63_m1": 458.5077728999895,
+    "core_high_corr_pairs_n25_T252_H63_m1": 467.7368630000856,
+    "core_student_t_n25_T252_H63_m1": 456.8051315000048,
+    "core_tv_factor_vol_n25_T252_H63_m1": 438.3083541999804,
+    "core_corr_switch_n25_T252_H63_m1": 434.1308585999068,
+    "core_shock_n25_T252_H63_m1": 444.159903300053,
+    "windows_sector_block_n25_T126_H63_m1": 298.51553740003146,
+    "windows_sector_block_n25_T504_H63_m1": 352.09926429996267,
+    "windows_factor_n25_T126_H63_m1": 309.35768860019743,
+    "windows_factor_n25_T504_H63_m1": 348.53508279984817,
+    "windows_tv_factor_vol_n25_T126_H63_m1": 273.4920431000064,
+    "windows_tv_factor_vol_n25_T504_H63_m1": 320.0721820000326,
+    "windows_corr_switch_n25_T126_H63_m1": 270.846085799858,
+    "windows_corr_switch_n25_T504_H63_m1": 305.10632990003796,
+    "contracts_sector_block_n25_T252_H21_m0.9": 304.345649600029,
+    "contracts_sector_block_n25_T252_H21_m1.1": 311.4383411001181,
+    "contracts_sector_block_n25_T252_H126_m0.9": 313.1463004001416,
+    "contracts_sector_block_n25_T252_H126_m1.1": 321.06214609986637,
+    "contracts_factor_n25_T252_H21_m0.9": 308.00232499983395,
+    "contracts_factor_n25_T252_H21_m1.1": 308.48797400004696,
+    "contracts_factor_n25_T252_H126_m0.9": 317.9697829001816,
+    "contracts_factor_n25_T252_H126_m1.1": 315.71630249981536,
+    "contracts_tv_factor_vol_n25_T252_H21_m0.9": 289.6161756001529,
+    "contracts_tv_factor_vol_n25_T252_H21_m1.1": 298.06997679988854,
+    "contracts_tv_factor_vol_n25_T252_H126_m0.9": 295.4199588999618,
+    "contracts_tv_factor_vol_n25_T252_H126_m1.1": 292.97945680015255,
+    "contracts_corr_switch_n25_T252_H21_m0.9": 332.2452461000066,
+    "contracts_corr_switch_n25_T252_H21_m1.1": 317.19169669994153,
+    "contracts_corr_switch_n25_T252_H126_m0.9": 301.51488489989424,
+    "contracts_corr_switch_n25_T252_H126_m1.1": 309.5703521000687,
+    "core_independent_n10_T252_H63_m1": 406.1248898000922,
+    "core_constant_corr_n10_T252_H63_m1": 408.56926220015157,
+    "core_sector_block_n10_T252_H63_m1": 404.8386345000472,
+    "core_factor_n10_T252_H63_m1": 411.57319299998926,
+    "core_high_corr_pairs_n10_T252_H63_m1": 423.7323821999016,
+    "core_student_t_n10_T252_H63_m1": 418.615077800001,
+    "core_tv_factor_vol_n10_T252_H63_m1": 391.94649140007095,
+    "core_corr_switch_n10_T252_H63_m1": 388.5492588999914,
+    "core_shock_n10_T252_H63_m1": 378.3395578999771
+  },
+  "output": "results\\raw\\research\\test",
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "logical_cpus": 12,
+    "packages": {
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "arch": "9.0.0",
+      "numba": "0.68.1",
+      "matplotlib": "3.11.2",
+      "plotly": "7.3.0",
+      "streamlit": "1.69.0",
+      "pyarrow": "26.0.1",
+      "covariancelab": "0.1.0"
+    },
+    "git_commit": "48137330e1a6e769c20ce7d43f3db913a43e3f490cba000e5d3a668bac26a2e2",
+    "git_dirty": true
+  }
+}

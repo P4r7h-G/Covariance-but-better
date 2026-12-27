@@ -1,0 +1,44 @@
+{
+  "source": {
+    "source": "bundled SYNTHETIC sample",
+    "generator": "covariancelab.simulation.simulate('tv_factor_vol')",
+    "seed": 77
+  },
+  "checks": {
+    "rows_in": 1501,
+    "tickers_in": 20,
+    "duplicate_dates_removed": 0,
+    "dropped_tickers": {},
+    "incomplete_dates_removed": 0,
+    "gaps_over_5_calendar_days": [],
+    "weekend_dates": 0,
+    "moves_over_35pct": {},
+    "max_zero_return_share": 0.0,
+    "rows_out": 1501,
+    "tickers_out": 20,
+    "first": "2015-01-02",
+    "last": "2020-10-02"
+  },
+  "universe": {
+    "SYN00": "Synthetic 0",
+    "SYN01": "Synthetic 0",
+    "SYN02": "Synthetic 0",
+    "SYN03": "Synthetic 0",
+    "SYN04": "Synthetic 0",
+    "SYN05": "Synthetic 1",
+    "SYN06": "Synthetic 1",
+    "SYN07": "Synthetic 1",
+    "SYN08": "Synthetic 1",
+    "SYN09": "Synthetic 1",
+    "SYN10": "Synthetic 2",
+    "SYN11": "Synthetic 2",
+    "SYN12": "Synthetic 2",
+    "SYN13": "Synthetic 2",
+    "SYN14": "Synthetic 2",
+    "SYN15": "Synthetic 3",
+    "SYN16": "Synthetic 3",
+    "SYN17": "Synthetic 3",
+    "SYN18": "Synthetic 3",
+    "SYN19": "Synthetic 3"
+  }
+}

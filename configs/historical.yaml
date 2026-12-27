@@ -1,0 +1,28 @@
+# Walk-forward, model-based hedging study on real equity returns with SYNTHETIC contracts.
+# No observed option price is used anywhere in this experiment.
+# The universe is chosen today, so it carries selection and survivorship bias (see reports/limitations.md).
+name: historical
+start: 2009-06-01
+end: 2026-12-01
+window: 252
+horizon: 63
+step: 21
+reestimate_every: 21
+workers: 6
+max_missing: 0.01
+periods:
+  development: [2010-06-01, 2015-12-31]
+  validation: [2016-01-01, 2019-12-31]
+  test: [2020-01-01, 2026-12-01]
+analysis: {bootstrap_draws: 5000, margin: 0.05, block_dates: 6}
+universe:
+  Technology: [AAPL, MSFT, INTC, CSCO, ORCL]
+  Financials: [JPM, BAC, WFC, GS, AXP]
+  HealthCare: [JNJ, PFE, MRK, UNH, ABT]
+  Energy: [XOM, CVX, COP, SLB, EOG]
+  Staples: [PG, KO, PEP, WMT, COST]
+  Discretionary: [HD, MCD, NKE, LOW, SBUX]
+  Industrials: [CAT, HON, UNP, GE, MMM]
+  Utilities: [DUK, SO, NEE, AEP, D]
+  Communication: [T, VZ, CMCSA, DIS, EA]
+  Materials: [APD, SHW, ECL, NEM, FCX]

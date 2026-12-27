@@ -1,0 +1,209 @@
+{
+  "run": "historical",
+  "finished_utc": "2026-12-26T23:09:47+00:00",
+  "wall_seconds": 1190.3032583000022,
+  "config": {
+    "name": "historical",
+    "start": "2009-06-01",
+    "end": "2026-12-01",
+    "window": 252,
+    "horizon": 63,
+    "step": 21,
+    "reestimate_every": 21,
+    "workers": 6,
+    "max_missing": 0.01,
+    "periods": {
+      "development": [
+        "2010-06-01",
+        "2015-12-31"
+      ],
+      "validation": [
+        "2016-01-01",
+        "2019-12-31"
+      ],
+      "test": [
+        "2020-01-01",
+        "2026-12-01"
+      ]
+    },
+    "analysis": {
+      "bootstrap_draws": 5000,
+      "margin": 0.05,
+      "block_dates": 6
+    },
+    "universe": {
+      "Technology": [
+        "AAPL",
+        "MSFT",
+        "INTC",
+        "CSCO",
+        "ORCL"
+      ],
+      "Financials": [
+        "JPM",
+        "BAC",
+        "WFC",
+        "GS",
+        "AXP"
+      ],
+      "HealthCare": [
+        "JNJ",
+        "PFE",
+        "MRK",
+        "UNH",
+        "ABT"
+      ],
+      "Energy": [
+        "XOM",
+        "CVX",
+        "COP",
+        "SLB",
+        "EOG"
+      ],
+      "Staples": [
+        "PG",
+        "KO",
+        "PEP",
+        "WMT",
+        "COST"
+      ],
+      "Discretionary": [
+        "HD",
+        "MCD",
+        "NKE",
+        "LOW",
+        "SBUX"
+      ],
+      "Industrials": [
+        "CAT",
+        "HON",
+        "UNP",
+        "GE",
+        "MMM"
+      ],
+      "Utilities": [
+        "DUK",
+        "SO",
+        "NEE",
+        "AEP",
+        "D"
+      ],
+      "Communication": [
+        "T",
+        "VZ",
+        "CMCSA",
+        "DIS",
+        "EA"
+      ],
+      "Materials": [
+        "APD",
+        "SHW",
+        "ECL",
+        "NEM",
+        "FCX"
+      ]
+    },
+    "_path": "historical.yaml",
+    "_sha256": "b0f6f17b514fd5ea2bba1a723ad362f44bedc830dc380b9daa46366ba663420b"
+  },
+  "data": {
+    "source": "Yahoo Finance via yfinance",
+    "yfinance": "1.9.0",
+    "downloaded_utc": "2026-12-26T21:49:10+00:00",
+    "requested": [
+      "AAPL",
+      "MSFT",
+      "INTC",
+      "CSCO",
+      "ORCL",
+      "JPM",
+      "BAC",
+      "WFC",
+      "GS",
+      "AXP",
+      "JNJ",
+      "PFE",
+      "MRK",
+      "UNH",
+      "ABT",
+      "XOM",
+      "CVX",
+      "COP",
+      "SLB",
+      "EOG",
+      "PG",
+      "KO",
+      "PEP",
+      "WMT",
+      "COST",
+      "HD",
+      "MCD",
+      "NKE",
+      "LOW",
+      "SBUX",
+      "CAT",
+      "HON",
+      "UNP",
+      "GE",
+      "MMM",
+      "DUK",
+      "SO",
+      "NEE",
+      "AEP",
+      "D",
+      "T",
+      "VZ",
+      "CMCSA",
+      "DIS",
+      "EA",
+      "APD",
+      "SHW",
+      "ECL",
+      "NEM",
+      "FCX"
+    ],
+    "start": "2009-06-01",
+    "end": "2026-12-01",
+    "adjustment": "splits and dividends (auto_adjust)",
+    "sha256": "397e857cd497a3950b7f81d5c749607dc47f201bf63594e5727c59eb3c576561"
+  },
+  "returns": {
+    "rows": 4402,
+    "assets": 49,
+    "first": "2009-06-02",
+    "last": "2026-11-30"
+  },
+  "start_dates": 195,
+  "dates_by_period": {
+    "development": 65,
+    "test": 80,
+    "validation": 45
+  },
+  "protocol_sha256": "e56a237a1dfba2669b3c208661f9d13d8de93b0c87d223926fa0ebb57283cc8d",
+  "random_seeds": {
+    "bootstrap": 0
+  },
+  "source_sha256": "f041125192e1f70b9a8f513337be233b707ab4b877790ffa7e92041a3a504f3f",
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "logical_cpus": 12,
+    "packages": {
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "arch": "9.0.0",
+      "numba": "0.68.1",
+      "matplotlib": "3.11.2",
+      "plotly": "7.3.0",
+      "streamlit": "1.69.0",
+      "pyarrow": "26.0.1",
+      "covariancelab": "0.1.0"
+    },
+    "git_commit": "48137330e1a6e769c20ce7d43f3db913a43e3f490cba000e5d3a668bac26a2e2",
+    "git_dirty": true
+  },
+  "labels": "contracts are synthetic; no market option prices were used"
+}

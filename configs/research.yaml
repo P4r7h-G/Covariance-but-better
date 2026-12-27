@@ -1,0 +1,30 @@
+# Staged grid, sized from results/metadata/profiling.json for a 10-core laptop.
+#   core      every asset count x every covariance regime, T=252, 3-month at-the-money, with hedging
+#   windows   estimation-window sensitivity at N=25 and N=100 in four representative regimes
+#   contracts maturity and moneyness sensitivity at N=25 in the same four regimes
+# A full Cartesian product (4 x 9 x 3 x 3 x 3 = 972 cells) would be about 14 times larger.
+name: research
+master_seed: 20261226
+workers: 10
+chunk: 10
+replications: {train: 60, validation: 60, test: 200}
+monte_carlo: {paths: 4096, reference_paths: 32768}
+stages:
+  core:
+    n: [10, 25, 50, 100]
+    T: [252]
+    regimes: [independent, constant_corr, sector_block, factor, high_corr_pairs, student_t, tv_factor_vol, corr_switch, shock]
+    hedge: true
+  windows:
+    n: [25, 100]
+    T: [126, 504]
+    regimes: [sector_block, factor, tv_factor_vol, corr_switch]
+  contracts:
+    n: [25]
+    T: [252]
+    H: [21, 126]
+    m: [0.9, 1.1]
+    regimes: [sector_block, factor, tv_factor_vol, corr_switch]
+analysis:
+  bootstrap_draws: 5000
+  margin: 0.05

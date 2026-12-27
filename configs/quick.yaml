@@ -1,0 +1,17 @@
+# Demonstration run: small universe, few replications. Its seeds are unrelated to the research run,
+# and its results are too noisy to support conclusions.
+name: quick
+master_seed: 1001
+workers: 4
+chunk: 5
+replications: {train: 10, validation: 10, test: 20}
+monte_carlo: {paths: 2048, reference_paths: 16384}
+stages:
+  core:
+    n: [10, 25]
+    T: [126]
+    regimes: [sector_block, factor, tv_factor_vol]
+    hedge: true
+analysis:
+  bootstrap_draws: 1000
+  margin: 0.05

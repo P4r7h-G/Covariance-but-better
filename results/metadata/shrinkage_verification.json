@@ -1,0 +1,68 @@
+{
+  "references": {
+    "lw_constant_corr": "https://raw.githubusercontent.com/pald22/covShrinkage/main/covCor.py",
+    "nonlinear_2020": "PyPI nonlinshrink 0.7"
+  },
+  "comparisons": [
+    {
+      "estimator": "lw_constant_corr",
+      "p": 10,
+      "n": 253,
+      "relative_frobenius_diff": 9.779566866390681e-17
+    },
+    {
+      "estimator": "nonlinear_2020",
+      "p": 10,
+      "n": 253,
+      "relative_frobenius_diff": 4.846180449355929e-14
+    },
+    {
+      "estimator": "lw_constant_corr",
+      "p": 50,
+      "n": 253,
+      "relative_frobenius_diff": 1.5141163188992306e-16
+    },
+    {
+      "estimator": "nonlinear_2020",
+      "p": 50,
+      "n": 253,
+      "relative_frobenius_diff": 5.446307999902697e-13
+    },
+    {
+      "estimator": "lw_constant_corr",
+      "p": 100,
+      "n": 253,
+      "relative_frobenius_diff": 1.6273620670195047e-16
+    },
+    {
+      "estimator": "nonlinear_2020",
+      "p": 100,
+      "n": 253,
+      "relative_frobenius_diff": 3.965258352981911e-12
+    },
+    {
+      "estimator": "lw_constant_corr",
+      "p": 100,
+      "n": 127,
+      "relative_frobenius_diff": 2.9558903472623673e-16
+    },
+    {
+      "estimator": "nonlinear_2020",
+      "p": 100,
+      "n": 127,
+      "relative_frobenius_diff": 1.0874924218983966e-09
+    },
+    {
+      "estimator": "lw_constant_corr",
+      "p": 100,
+      "n": 60,
+      "relative_frobenius_diff": 1.7180667069644004e-16
+    },
+    {
+      "estimator": "nonlinear_2020",
+      "p": 100,
+      "n": 60,
+      "relative_frobenius_diff": 6.030400314375297e-13
+    }
+  ]
+}

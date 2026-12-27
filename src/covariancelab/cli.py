@@ -1,0 +1,111 @@
+"""Command-line interface: python -m covariancelab <command>."""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+
+
+def _run(a):
+    from .config import Paths, load_config
+    from .experiments import pipeline as pl
+    cfg = load_config(a.config)
+    P = Paths(cfg["name"]).make()
+    stages = ["validation", "protocol", "test", "analyse", "figures"] if a.stage == "all" else [a.stage]
+    if a.fresh:
+        import shutil
+        if cfg["name"] != "quick":
+            raise SystemExit("--fresh is only allowed for the quick demonstration run")
+        for d in (P.raw, P.tables, P.figures, P.meta):
+            shutil.rmtree(d, ignore_errors=True)
+        P.make()
+    if "validation" in stages:
+        print("selection:", json.dumps(pl.run_validation(cfg, P), indent=1))
+    if "protocol" in stages:
+        sel = json.loads((P.meta / "selection.json").read_text())
+        print("protocol sha256:", pl.freeze_protocol(cfg, P, sel))
+    if "test" in stages:
+        pl.run_test(cfg, P)
+    if "analyse" in stages:
+        from .experiments.analysis import analyse
+        analyse(cfg, P)
+    if "figures" in stages:
+        from .experiments.figures import make_figures
+        make_figures(P)
+    print("done:", P.tables)
+    return 0
+
+
+def _price(a):
+    import numpy as np
+    from .derivatives import Contract, Market, delta, price
+    from .sensitivities import price_sensitivity
+    v = np.array(a.vol)
+    R = np.full((len(v), len(v)), a.rho)
+    np.fill_diagonal(R, 1)
+    cov, n = R * np.outer(v, v), len(v)
+    w = tuple(np.full(n, 1 / n)) if a.kind == "basket" else None
+    k = {"call": 1, "basket": n}.get(a.kind, 2)
+    c = Contract(a.kind, tuple(range(k)), a.maturity, a.strike, w)
+    m = Market(np.array(a.spot, float), a.rate, 0.0)
+    print(f"price  {price(c, m, cov):.6f}" + ("  (moment-matched approximation)" if a.kind == "basket" else ""))
+    print("delta ", np.round(delta(c, m, cov), 6))
+    print("dP/dCov (symmetric convention)\n", np.round(price_sensitivity(c, m, cov).G, 6))
+    return 0
+
+
+def _historical(a):
+    from .experiments.historical import run_historical
+    return run_historical(a.config, download=a.accept_yahoo_terms, sample=a.sample, prices=a.prices)
+
+
+def _sample(a):
+    from .data.sample import write_sample
+    print("wrote", write_sample())
+    return 0
+
+
+def _report(a):
+    from .experiments.reporting import build_reports
+    build_reports()
+    return 0
+
+
+def _release(a):
+    from .experiments.release import build_zip
+    print("wrote", build_zip())
+    return 0
+
+
+def main(argv=None) -> int:
+    p = argparse.ArgumentParser(prog="covariancelab")
+    s = p.add_subparsers(dest="cmd", required=True)
+    r = s.add_parser("run", help="simulation experiment: validation, protocol, sealed test, tables, figures")
+    r.add_argument("--config", default="configs/quick.yaml")
+    r.add_argument("--stage", default="all", choices=["all", "validation", "protocol", "test", "analyse", "figures"])
+    r.add_argument("--fresh", action="store_true", help="delete previous quick-run output first")
+    r.set_defaults(fn=_run)
+    q = s.add_parser("price", help="price one contract")
+    q.add_argument("--kind", default="exchange", choices=["call", "exchange", "spread", "basket", "worst_of"])
+    q.add_argument("--spot", type=float, nargs="+", default=[100, 100])
+    q.add_argument("--vol", type=float, nargs="+", default=[0.3, 0.25])
+    q.add_argument("--rho", type=float, default=0.5)
+    q.add_argument("--strike", type=float, default=0.0)
+    q.add_argument("--maturity", type=float, default=0.25)
+    q.add_argument("--rate", type=float, default=0.03)
+    q.set_defaults(fn=_price)
+    h = s.add_parser("historical", help="walk-forward hedging study on equity prices")
+    h.add_argument("--config", default="configs/historical.yaml")
+    h.add_argument("--prices", help="CSV of adjusted prices you are entitled to use")
+    h.add_argument("--accept-yahoo-terms", action="store_true", help="allow the opt-in yfinance download")
+    h.add_argument("--sample", action="store_true", help="run on the bundled synthetic sample (offline)")
+    h.set_defaults(fn=_historical)
+    s.add_parser("sample-data", help="regenerate data/sample").set_defaults(fn=_sample)
+    s.add_parser("report", help="regenerate reports from result files").set_defaults(fn=_report)
+    s.add_parser("release", help="build the release ZIP").set_defaults(fn=_release)
+    a = p.parse_args(argv)
+    try:
+        return a.fn(a)
+    except (FileNotFoundError, RuntimeError, ConnectionError) as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2

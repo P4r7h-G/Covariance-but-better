@@ -1,0 +1,178 @@
+{
+  "run": "research",
+  "split": "train",
+  "tag": "gate_train",
+  "started_utc": "2026-12-26T21:32:05+00:00",
+  "finished_utc": "2026-12-26T21:40:31+00:00",
+  "wall_seconds": 506.5448799000005,
+  "cells_run_now": 36,
+  "cells_total": 36,
+  "replications": 60,
+  "master_seed": 20261226,
+  "seed_rule": "SeedSequence([master_seed, split id, crc32(cell key), crc32(rep)])",
+  "estimators": [
+    "sample",
+    "diagonal",
+    "lw_identity",
+    "lw_cc",
+    "frob_jack",
+    "nls",
+    "ds_price",
+    "ds_price_cv",
+    "ds_hedge",
+    "ds_combined",
+    "ds_book"
+  ],
+  "hedge_estimators": [],
+  "options": {},
+  "monte_carlo": {
+    "paths": 4096,
+    "reference_paths": 32768
+  },
+  "config": {
+    "name": "research",
+    "master_seed": 20261226,
+    "workers": 8,
+    "chunk": 10,
+    "replications": {
+      "train": 60,
+      "validation": 60,
+      "test": 200
+    },
+    "monte_carlo": {
+      "paths": 4096,
+      "reference_paths": 32768
+    },
+    "stages": {
+      "core": {
+        "n": [
+          10,
+          25,
+          50,
+          100
+        ],
+        "T": [
+          252
+        ],
+        "regimes": [
+          "independent",
+          "constant_corr",
+          "sector_block",
+          "factor",
+          "high_corr_pairs",
+          "student_t",
+          "tv_factor_vol",
+          "corr_switch",
+          "shock"
+        ],
+        "hedge": true
+      },
+      "windows": {
+        "n": [
+          25,
+          100
+        ],
+        "T": [
+          126,
+          504
+        ],
+        "regimes": [
+          "sector_block",
+          "factor",
+          "tv_factor_vol",
+          "corr_switch"
+        ]
+      },
+      "contracts": {
+        "n": [
+          25
+        ],
+        "T": [
+          252
+        ],
+        "H": [
+          21,
+          126
+        ],
+        "m": [
+          0.9,
+          1.1
+        ],
+        "regimes": [
+          "sector_block",
+          "factor",
+          "tv_factor_vol",
+          "corr_switch"
+        ]
+      }
+    },
+    "analysis": {
+      "bootstrap_draws": 5000,
+      "margin": 0.05
+    }
+  },
+  "config_sha256": "49c7fc412fb7fa9945cb6c53e126aa0385ed9a22898efbf49ffe60f2f958fcc7",
+  "source_sha256": "fba10edea0a858a14a0464519c50f5213bdefa1636a311666f7e4df27e6de6e3",
+  "data_source": "synthetic (covariancelab.simulation)",
+  "boundaries": "estimation window = days [0,T); evaluation = days [T,T+H)",
+  "cpu_seconds_by_cell": {
+    "core_independent_n100_T252_H63_m1": 180.72101219999604,
+    "core_constant_corr_n100_T252_H63_m1": 179.22069990000455,
+    "core_sector_block_n100_T252_H63_m1": 179.64380360004725,
+    "core_factor_n100_T252_H63_m1": 181.36044630000833,
+    "core_high_corr_pairs_n100_T252_H63_m1": 179.39957039995352,
+    "core_student_t_n100_T252_H63_m1": 179.90614480007207,
+    "core_tv_factor_vol_n100_T252_H63_m1": 165.1912676000502,
+    "core_corr_switch_n100_T252_H63_m1": 162.7443510000594,
+    "core_independent_n50_T252_H63_m1": 116.29937880008947,
+    "core_shock_n100_T252_H63_m1": 159.9869752000086,
+    "core_constant_corr_n50_T252_H63_m1": 118.71127110003727,
+    "core_sector_block_n50_T252_H63_m1": 115.56109889992513,
+    "core_factor_n50_T252_H63_m1": 115.49811630009208,
+    "core_high_corr_pairs_n50_T252_H63_m1": 113.4054953000159,
+    "core_student_t_n50_T252_H63_m1": 119.11407739995047,
+    "core_tv_factor_vol_n50_T252_H63_m1": 113.12151360005373,
+    "core_corr_switch_n50_T252_H63_m1": 112.14884360000724,
+    "core_shock_n50_T252_H63_m1": 105.8083688999177,
+    "core_independent_n25_T252_H63_m1": 87.74532650003675,
+    "core_constant_corr_n25_T252_H63_m1": 88.86656870000297,
+    "core_sector_block_n25_T252_H63_m1": 95.06009709998034,
+    "core_factor_n25_T252_H63_m1": 93.26863730000332,
+    "core_high_corr_pairs_n25_T252_H63_m1": 94.80133930000011,
+    "core_student_t_n25_T252_H63_m1": 97.22939519991633,
+    "core_tv_factor_vol_n25_T252_H63_m1": 87.86509680002928,
+    "core_corr_switch_n25_T252_H63_m1": 88.74997319991235,
+    "core_shock_n25_T252_H63_m1": 82.95356830005767,
+    "core_independent_n10_T252_H63_m1": 70.71698670001933,
+    "core_constant_corr_n10_T252_H63_m1": 63.468594099977054,
+    "core_sector_block_n10_T252_H63_m1": 66.6434423000901,
+    "core_factor_n10_T252_H63_m1": 65.64573679998284,
+    "core_high_corr_pairs_n10_T252_H63_m1": 63.32992149988422,
+    "core_student_t_n10_T252_H63_m1": 69.27793660003226,
+    "core_tv_factor_vol_n10_T252_H63_m1": 64.80727989983279,
+    "core_corr_switch_n10_T252_H63_m1": 64.09218269988196,
+    "core_shock_n10_T252_H63_m1": 55.09944289998384
+  },
+  "output": "results\\raw\\research\\gate_train",
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "logical_cpus": 12,
+    "packages": {
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "arch": "9.0.0",
+      "numba": "0.68.1",
+      "matplotlib": "3.11.2",
+      "plotly": "7.3.0",
+      "streamlit": "1.69.0",
+      "pyarrow": "26.0.1",
+      "covariancelab": "0.1.0"
+    },
+    "git_commit": "48137330e1a6e769c20ce7d43f3db913a43e3f490cba000e5d3a668bac26a2e2",
+    "git_dirty": true
+  }
+}

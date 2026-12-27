@@ -1,0 +1,29 @@
+{
+  "frozen_utc": "2026-12-26T22:02:49+00:00",
+  "derivative_specific": "ds_price_cv",
+  "strongest_conventional": "ewma",
+  "options": {
+    "ewma_lambda": 0.99,
+    "combined_alpha": 0.75,
+    "kalman_block": 10,
+    "jackknife_blocks": 20,
+    "cv_folds": 5
+  },
+  "primary": "ds_price_cv vs lw_cc and vs ewma: pricing-unit forecast error, test period, circular block bootstrap",
+  "block_dates": 6,
+  "periods": {
+    "development": [
+      "2016-01-01",
+      "2017-06-30"
+    ],
+    "validation": [
+      "2017-07-01",
+      "2018-12-31"
+    ],
+    "test": [
+      "2019-01-01",
+      "2020-12-31"
+    ]
+  },
+  "note": "all periods are computed in one pass; selection reads the validation period only"
+}

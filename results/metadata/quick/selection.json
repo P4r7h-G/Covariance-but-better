@@ -1,0 +1,15 @@
+{
+  "recorded_utc": "2026-12-26T23:36:56+00:00",
+  "data": "validation split, core stage",
+  "criterion": "mean log pricing RMSE",
+  "options": {
+    "ewma_lambda": 0.99,
+    "combined_alpha": 0.75,
+    "kalman_block": 10,
+    "jackknife_blocks": 20,
+    "cv_folds": 5
+  },
+  "strongest_conventional": "direct_garch",
+  "derivative_specific": "ds_combined",
+  "best_individual_component": "abl_100"
+}
