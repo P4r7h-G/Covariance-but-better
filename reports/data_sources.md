@@ -23,7 +23,7 @@ location and is **not** in this repository. Adapter: `src/covariancelab/data/nse
 
 | Item | Finding |
 | --- | --- |
-| Rows | A `CALLS` / `PUTS` banner row, a column-name row, then one row per strike |
+| Rows | A `CALLS` / `PUTS` banner row, a column-name row, then 191 strikes from 12,000 to 34,500 |
 | Columns | Calls left, strike in the middle, puts mirrored on the right, with an empty column at each edge |
 | Fields | Open interest, change in open interest, volume, IV (percent), last price, change, bid and ask with quantities |
 | Numbers | Quoted, with Indian digit grouping such as `1,23,456` |
@@ -35,20 +35,51 @@ location and is **not** in this repository. Adapter: `src/covariancelab/data/nse
 The file was saved on Saturday 26 December 2026. NSE was closed on Friday 25 December
 ([NSE circular FAOP71777](https://nsearchives.nseindia.com/content/circulars/FAOP71777.pdf)),
 so the quotes should date from the close on Thursday 24 December, five calendar days before
-expiry. The date is still an inference, because the file does not state it.
+expiry. The reported IVs support this: fitting time to expiry to them gives 5.00 calendar days.
+The date is still an inference, because the file does not state it.
 
-### Quality and implied volatility
+### Quality
 
-Figures calculated from the file are withheld here because NSE's terms restrict distribution (see
-Terms below). In summary:
+| Check | Result |
+| --- | --- |
+| Contracts with a two-sided quote | 376 of 382; none crossed or locked |
+| Contracts with no reported volume | 87 of 382; 63 of these still show an old last price |
+| Last price outside the current bid and ask | 125 contracts |
+| Median spread, strikes 24,500 to 26,000 | Calls 1.60 points, puts 1.20 points (about 2% and 1.6% of mid) |
+| Median spread, in-the-money contracts, all strikes | 71.85 points |
+| Share of volume in strikes 24,800 to 25,800 | 68% |
+| Implied forward (20 strikes, spreads of 5 points or less) | 25,273.3 |
+| Largest parity residual on those strikes | 1.7 points |
+| Static arbitrage at mid, strikes 24,500 to 26,000 | 0 monotonicity and 7 convexity violations |
+| Static arbitrage at mid, all strikes | 67 monotonicity and 144 convexity violations |
+| Static arbitrage at executable quotes, all strikes | 4 violations of 0.025 to 0.05 points, all on contracts priced below 1 point |
 
-- Near-the-money quotes are clean and satisfy put-call parity closely. Far strikes are illiquid,
-  with wide spreads and stale last prices.
-- The reported IV column is unreliable: put and call IVs at the same strike disagree. Recomputing
-  from mid quotes with a put-call-parity forward removes nearly all of the gap.
+The implied forward moves by less than 0.3 points when the maximum spread is varied from 3 to 20
+points and the discount factor is either estimated, set to 1, or set from a 5.5% rate. The discount factor
+itself is not usefully measured at this maturity. The four executable violations are one or two
+minimum price steps and ignore fees, so they are not trading opportunities.
 
-**Use recomputed IVs, not the reported column.** `nse_option_chain.py` contains the functions
-needed to repeat these checks on your own download.
+### Implied volatility
+
+IVs were recomputed with Black (1976) from mid quotes, using the parity forward, five calendar
+days and an **assumed** 5.5% rate.
+
+- For 31 out-of-the-money contracts between 24,500 and 26,000, the median absolute difference
+  from the reported IV is 0.6 volatility points and the largest is 1.3.
+- The differences have a pattern. Recomputed call IVs are higher than reported (median +0.7) and
+  put IVs are lower (median -0.6).
+- At the same strike, reported put IV exceeds reported call IV by a median of 3.3 points between
+  25,050 and 25,700. After recomputation the median gap is under 0.1.
+- The reported IVs are reproduced closely by last prices and an effective forward near 25,305,
+  about 32 points above the parity forward. That forward mismatch explains the put-call gap.
+- At-the-money volatility is about 9.0%. For 52 of the 376 two-sided contracts, the mid price is
+  outside the no-arbitrage bounds and has no IV.
+
+**Use recomputed IVs, not the reported column.**
+
+A simple model-free volatility estimate is 11.5% using every out-of-the-money strike and 10.5%
+when contracts priced below 1 point are dropped. That sensitivity comes from far strikes sitting
+at the minimum price, so the figure should be shown as a range.
 
 ### What it can and cannot support
 
