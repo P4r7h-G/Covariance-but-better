@@ -1,0 +1,38 @@
+{
+  "tag": "confirmation",
+  "analysed_utc": "2026-12-27T17:20:18+00:00",
+  "replicates": 1000,
+  "cells": 311,
+  "selection_used": {
+    "ewma_lambda": 0.99,
+    "strongest_direct": "direct_garch",
+    "strongest_matrix": "sample",
+    "candidate": "c3_combo"
+  },
+  "own_ranking_choice": {
+    "ewma_lambda": 0.99,
+    "strongest_direct": "direct_garch",
+    "strongest_matrix": "sample",
+    "candidate": "c3_combo"
+  },
+  "status": "CONFIRMATORY",
+  "matrix_estimators": [
+    "sample",
+    "lw_identity",
+    "lw_cc",
+    "nls",
+    "factor_pca",
+    "dcc",
+    "ds_combined",
+    "ds_price_cv",
+    "ewma_0.94",
+    "ewma_0.97",
+    "ewma_0.99"
+  ],
+  "identical_pairs": {
+    "sample": "direct_sample",
+    "ewma_0.94": "direct_ewma_0.94",
+    "ewma_0.97": "direct_ewma_0.97",
+    "ewma_0.99": "direct_ewma_0.99"
+  }
+}

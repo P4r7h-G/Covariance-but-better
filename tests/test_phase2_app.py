@@ -16,3 +16,6 @@ def test_phase2_page_loads_and_is_labelled():
     confirmed = (ROOT / "results/tables/phase2_research/confirmation/pricing_cells.parquet").exists()
     if not confirmed:
         assert any("NOT confirmatory" in w.value or "No Phase II results" in w.value for w in at.warning)
+    else:
+        assert any("Confirmation data." in s.value for s in at.success)
+        assert not any("NOT confirmatory" in w.value for w in at.warning)
