@@ -1,0 +1,441 @@
+{
+  "period": "development",
+  "bounds": [
+    "2011-07-01",
+    "2015-12-31"
+  ],
+  "finished_utc": "2026-12-27T13:56:16+00:00",
+  "wall_seconds": 500.27830449998146,
+  "categories": {
+    "share_classes": {
+      "status": "run",
+      "tradable": true,
+      "source": "share_classes.csv",
+      "tickers_loaded": 22,
+      "first_date": "2007-01-03",
+      "last_date": "2015-12-31",
+      "contracts": 327,
+      "pairs": 8,
+      "start_dates": 51,
+      "first": "2011-07-01",
+      "last_start": "2015-09-03",
+      "window_rho_quantiles": [
+        0.6,
+        0.797,
+        0.933,
+        0.979,
+        0.993
+      ],
+      "lopo_lw_cc_vs_direct_sample": {
+        "n_pairs": 8,
+        "share_a_better": 0.0,
+        "share_a_worse": 1.0,
+        "pair_pct_min": 0.17346820671565144,
+        "pair_pct_median": 1.7130588837561536,
+        "pair_pct_max": 3.153677008143137,
+        "pair_diff_min_bp": 20.750839519243648,
+        "pair_diff_median_bp": 82.82682318278668,
+        "pair_diff_max_bp": 150.87915126687403,
+        "lopo_pct_min": 0.5291449987824257,
+        "lopo_pct_max": 1.1450442479773293
+      },
+      "lopo_candidate_vs_direct": {
+        "n_pairs": 8,
+        "share_a_better": 0.75,
+        "share_a_worse": 0.25,
+        "pair_pct_min": -0.01861483316579604,
+        "pair_pct_median": -0.0083926381676237,
+        "pair_pct_max": 0.07113576401248656,
+        "pair_diff_min_bp": -1.9478492498480193,
+        "pair_diff_median_bp": -0.41779328866525844,
+        "pair_diff_max_bp": 2.1733252605167515,
+        "lopo_pct_min": -0.011378497895836559,
+        "lopo_pct_max": 0.004027672986127717
+      }
+    },
+    "related_etfs": {
+      "status": "run",
+      "tradable": true,
+      "source": "related_etfs.csv",
+      "tickers_loaded": 27,
+      "first_date": "2007-01-03",
+      "last_date": "2015-12-31",
+      "contracts": 810,
+      "pairs": 16,
+      "start_dates": 51,
+      "first": "2011-07-01",
+      "last_start": "2015-09-03",
+      "window_rho_quantiles": [
+        0.765,
+        0.903,
+        0.99,
+        0.998,
+        1.0
+      ],
+      "lopo_lw_cc_vs_direct_sample": {
+        "n_pairs": 16,
+        "share_a_better": 0.0,
+        "share_a_worse": 1.0,
+        "pair_pct_min": 0.09353747721510586,
+        "pair_pct_median": 2.9133493821859857,
+        "pair_pct_max": 22.314097776225758,
+        "pair_diff_min_bp": 1.022004845218496,
+        "pair_diff_median_bp": 35.717867338316154,
+        "pair_diff_max_bp": 60.744850253448604,
+        "lopo_pct_min": 0.927985391545769,
+        "lopo_pct_max": 1.3493819957389377
+      },
+      "lopo_candidate_vs_direct": {
+        "n_pairs": 16,
+        "share_a_better": 0.3125,
+        "share_a_worse": 0.6875,
+        "pair_pct_min": -0.012999249144320268,
+        "pair_pct_median": 0.006481857458288887,
+        "pair_pct_max": 0.07414832944664362,
+        "pair_diff_min_bp": -0.3481213961264302,
+        "pair_diff_median_bp": 0.058883902645821884,
+        "pair_diff_max_bp": 4.2918046388372275,
+        "lopo_pct_min": 0.0260236113604444,
+        "lopo_pct_max": 0.045459246552801647
+      }
+    },
+    "etf_index": {
+      "status": "run",
+      "tradable": false,
+      "source": "etf_index.csv",
+      "tickers_loaded": 10,
+      "first_date": "2007-01-03",
+      "last_date": "2015-12-31",
+      "contracts": 204,
+      "pairs": 4,
+      "start_dates": 51,
+      "first": "2011-07-01",
+      "last_start": "2015-09-03",
+      "window_rho_quantiles": [
+        0.983,
+        0.995,
+        0.997,
+        0.999,
+        1.0
+      ],
+      "lopo_lw_cc_vs_direct_sample": {
+        "n_pairs": 4,
+        "share_a_better": 0.0,
+        "share_a_worse": 1.0,
+        "pair_pct_min": 7.686081023479748,
+        "pair_pct_median": 13.292827324059392,
+        "pair_pct_max": 15.399294992878254,
+        "pair_diff_min_bp": 53.805551973511676,
+        "pair_diff_median_bp": 67.14405460022753,
+        "pair_diff_max_bp": 78.98810224080671,
+        "lopo_pct_min": 9.528776547865855,
+        "lopo_pct_max": 14.042641835239605
+      },
+      "lopo_candidate_vs_direct": {
+        "n_pairs": 4,
+        "share_a_better": 0.75,
+        "share_a_worse": 0.25,
+        "pair_pct_min": -0.09365944123346492,
+        "pair_pct_median": -0.012402181420513303,
+        "pair_pct_max": 0.0031547799907560847,
+        "pair_diff_min_bp": -0.5379766941289388,
+        "pair_diff_median_bp": -0.1233004813839611,
+        "pair_diff_max_bp": 0.014184999990185965,
+        "lopo_pct_min": -0.042735921694252554,
+        "lopo_pct_max": -0.01675748030930635
+      }
+    },
+    "same_sector": {
+      "status": "run",
+      "tradable": true,
+      "source": "same_sector.csv",
+      "tickers_loaded": 40,
+      "first_date": "2007-01-03",
+      "last_date": "2015-12-31",
+      "contracts": 901,
+      "pairs": 18,
+      "start_dates": 51,
+      "first": "2011-07-01",
+      "last_start": "2015-09-03",
+      "window_rho_quantiles": [
+        0.2,
+        0.547,
+        0.742,
+        0.854,
+        0.898
+      ],
+      "lopo_lw_cc_vs_direct_sample": {
+        "n_pairs": 18,
+        "share_a_better": 0.05555555555555555,
+        "share_a_worse": 0.9444444444444444,
+        "pair_pct_min": -0.04481287142393664,
+        "pair_pct_median": 0.2576689532991422,
+        "pair_pct_max": 1.5322806172285235,
+        "pair_diff_min_bp": -5.800478028171597,
+        "pair_diff_median_bp": 24.946280977298883,
+        "pair_diff_max_bp": 72.84346702104119,
+        "lopo_pct_min": 0.27926051454224576,
+        "lopo_pct_max": 0.3537237279535541
+      },
+      "lopo_candidate_vs_direct": {
+        "n_pairs": 18,
+        "share_a_better": 0.6111111111111112,
+        "share_a_worse": 0.3888888888888889,
+        "pair_pct_min": -0.027479105965419803,
+        "pair_pct_median": -0.005085305485108271,
+        "pair_pct_max": 0.008548316208678797,
+        "pair_diff_min_bp": -1.4190553831663522,
+        "pair_diff_median_bp": -0.3366491485880747,
+        "pair_diff_max_bp": 0.6551905286001869,
+        "lopo_pct_min": -0.005077009299911062,
+        "lopo_pct_max": -0.0032689646770018843
+      }
+    },
+    "dual_listings": {
+      "status": "run",
+      "tradable": true,
+      "source": "dual_listings.csv",
+      "tickers_loaded": 24,
+      "first_date": "2007-01-01",
+      "last_date": "2015-12-31",
+      "contracts": 204,
+      "pairs": 4,
+      "start_dates": 51,
+      "first": "2011-07-06",
+      "last_start": "2015-09-03",
+      "window_rho_quantiles": [
+        0.913,
+        0.969,
+        0.983,
+        0.989,
+        0.993
+      ],
+      "lopo_lw_cc_vs_direct_sample": {
+        "n_pairs": 4,
+        "share_a_better": 0.0,
+        "share_a_worse": 1.0,
+        "pair_pct_min": 3.038029495959268,
+        "pair_pct_median": 3.939555081583874,
+        "pair_pct_max": 4.566274318930837,
+        "pair_diff_min_bp": 91.78663871429649,
+        "pair_diff_median_bp": 99.90732362840816,
+        "pair_diff_max_bp": 105.61485320981245,
+        "lopo_pct_min": 3.5893796016143593,
+        "lopo_pct_max": 4.132003047785767
+      },
+      "lopo_candidate_vs_direct": {
+        "n_pairs": 4,
+        "share_a_better": 0.0,
+        "share_a_worse": 1.0,
+        "pair_pct_min": 0.012038551149435639,
+        "pair_pct_median": 0.01316436325831627,
+        "pair_pct_max": 0.019928613296466224,
+        "pair_diff_min_bp": 0.273564185191173,
+        "pair_diff_median_bp": 0.3500678468542926,
+        "pair_diff_max_bp": 0.477880634849182,
+        "lopo_pct_min": 0.012955725693517106,
+        "lopo_pct_max": 0.015337960336093026
+      },
+      "asynchronous_pairs_descriptive_only": 8
+    }
+  },
+  "pooled": {
+    "eligible_all": {
+      "contracts": 1273,
+      "pairs": 26,
+      "start_dates": 51,
+      "first": "2011-07-01",
+      "last_start": "2015-09-03",
+      "window_rho_quantiles": [
+        0.2,
+        0.597,
+        0.788,
+        0.982,
+        0.998
+      ],
+      "lopo_lw_cc_vs_direct_sample": {
+        "n_pairs": 26,
+        "share_a_better": 0.038461538461538464,
+        "share_a_worse": 0.9615384615384616,
+        "pair_pct_min": -0.04481287142393664,
+        "pair_pct_median": 0.2609971734363232,
+        "pair_pct_max": 3.982510983647006,
+        "pair_diff_min_bp": -5.800478028171597,
+        "pair_diff_median_bp": 24.74570518575657,
+        "pair_diff_max_bp": 75.28043950419801,
+        "lopo_pct_min": 0.2975716584282371,
+        "lopo_pct_max": 0.3623891923673437
+      },
+      "lopo_candidate_vs_direct": {
+        "n_pairs": 26,
+        "share_a_better": 0.5769230769230769,
+        "share_a_worse": 0.4230769230769231,
+        "pair_pct_min": -0.027479105965419803,
+        "pair_pct_median": -0.005085305485108271,
+        "pair_pct_max": 0.03741037666942715,
+        "pair_diff_min_bp": -1.9478492498480193,
+        "pair_diff_median_bp": -0.1663143232212203,
+        "pair_diff_max_bp": 2.0622221831865133,
+        "lopo_pct_min": -0.00472633796981925,
+        "lopo_pct_max": -0.002925618192532675
+      }
+    },
+    "eligible_high_rho": {
+      "contracts": 270,
+      "pairs": 6,
+      "start_dates": 51,
+      "first": "2011-07-01",
+      "last_start": "2015-09-03",
+      "window_rho_quantiles": [
+        0.818,
+        0.9,
+        0.981,
+        0.995,
+        0.998
+      ],
+      "lopo_lw_cc_vs_direct_sample": {
+        "n_pairs": 6,
+        "share_a_better": 0.0,
+        "share_a_worse": 1.0,
+        "pair_pct_min": 0.09353747721510586,
+        "pair_pct_median": 1.7837184767322742,
+        "pair_pct_max": 3.982510983647006,
+        "pair_diff_min_bp": 5.576316030277688,
+        "pair_diff_median_bp": 26.70218832368257,
+        "pair_diff_max_bp": 75.28043950419801,
+        "lopo_pct_min": 0.5537581552714212,
+        "lopo_pct_max": 1.7915086000353768
+      },
+      "lopo_candidate_vs_direct": {
+        "n_pairs": 6,
+        "share_a_better": 0.5,
+        "share_a_worse": 0.5,
+        "pair_pct_min": -0.016848973100951903,
+        "pair_pct_median": -0.0018625438697018049,
+        "pair_pct_max": 0.03741037666942715,
+        "pair_diff_min_bp": -0.4843743862289145,
+        "pair_diff_median_bp": -0.03092337592099703,
+        "pair_diff_max_bp": 2.0622221831865133,
+        "lopo_pct_min": -0.005374097047027737,
+        "lopo_pct_max": 0.029196845360294654
+      }
+    },
+    "eligible_moderate_rho": {
+      "contracts": 1003,
+      "pairs": 20,
+      "start_dates": 51,
+      "first": "2011-07-01",
+      "last_start": "2015-09-03",
+      "window_rho_quantiles": [
+        0.2,
+        0.557,
+        0.752,
+        0.866,
+        0.972
+      ],
+      "lopo_lw_cc_vs_direct_sample": {
+        "n_pairs": 20,
+        "share_a_better": 0.05,
+        "share_a_worse": 0.95,
+        "pair_pct_min": -0.04481287142393664,
+        "pair_pct_median": 0.2563789877703003,
+        "pair_pct_max": 1.5322806172285235,
+        "pair_diff_min_bp": -5.800478028171597,
+        "pair_diff_median_bp": 24.74570518575657,
+        "pair_diff_max_bp": 72.84346702104119,
+        "lopo_pct_min": 0.2758164468752353,
+        "lopo_pct_max": 0.3438681215211916
+      },
+      "lopo_candidate_vs_direct": {
+        "n_pairs": 20,
+        "share_a_better": 0.6,
+        "share_a_worse": 0.4,
+        "pair_pct_min": -0.027479105965419803,
+        "pair_pct_median": -0.005085305485108271,
+        "pair_pct_max": 0.03472424690940157,
+        "pair_diff_min_bp": -1.9478492498480193,
+        "pair_diff_median_bp": -0.3366491485880747,
+        "pair_diff_max_bp": 1.4525302967340252,
+        "lopo_pct_min": -0.005575961620054692,
+        "lopo_pct_max": -0.003708852029194354
+      }
+    },
+    "model_does_not_apply": {
+      "contracts": 1173,
+      "pairs": 24,
+      "start_dates": 51,
+      "first": "2011-07-01",
+      "last_start": "2015-09-03",
+      "window_rho_quantiles": [
+        0.712,
+        0.912,
+        0.988,
+        0.998,
+        1.0
+      ],
+      "lopo_lw_cc_vs_direct_sample": {
+        "n_pairs": 24,
+        "share_a_better": 0.0,
+        "share_a_worse": 1.0,
+        "pair_pct_min": 0.12909885562827883,
+        "pair_pct_median": 3.939555081583874,
+        "pair_pct_max": 22.314097776225758,
+        "pair_diff_min_bp": 1.022004845218496,
+        "pair_diff_median_bp": 60.570073142007885,
+        "pair_diff_max_bp": 150.87915126687403,
+        "lopo_pct_min": 1.2042083640174979,
+        "lopo_pct_max": 2.058958207887278
+      },
+      "lopo_candidate_vs_direct": {
+        "n_pairs": 24,
+        "share_a_better": 0.4166666666666667,
+        "share_a_worse": 0.5833333333333334,
+        "pair_pct_min": -0.09365944123346492,
+        "pair_pct_median": 0.0038283855091850727,
+        "pair_pct_max": 0.07414832944664362,
+        "pair_diff_min_bp": -0.6545551400865293,
+        "pair_diff_median_bp": 0.03367187619507206,
+        "pair_diff_max_bp": 4.2918046388372275,
+        "lopo_pct_min": 0.004783656501589073,
+        "lopo_pct_max": 0.012431478585660738
+      }
+    }
+  },
+  "screening_counts": {
+    "eligible": 26,
+    "model_does_not_apply": 24,
+    "missing_data": 15,
+    "descriptive_asynchronous": 8,
+    "descriptive_late_start": 1
+  },
+  "selection_used": {
+    "ewma_lambda": 0.99,
+    "strongest_direct": "direct_garch",
+    "strongest_matrix": "sample",
+    "candidate": "c3_combo"
+  },
+  "source_sha256": "3b29b901c256e8a70d8e48a2a7d509d87de5c95285e87894dbc5d1860a8e11e5",
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "logical_cpus": 12,
+    "packages": {
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "arch": "9.0.0",
+      "numba": "0.68.1",
+      "matplotlib": "3.11.2",
+      "plotly": "7.3.0",
+      "streamlit": "1.69.0",
+      "pyarrow": "26.0.1",
+      "covariancelab": "0.1.0"
+    },
+    "git_commit": "d92bb0d42a9859578816b00c2bfad704295f3644a05ad62b7918eab6c8cf79ae",
+    "git_dirty": true
+  },
+  "status": "NOT CONFIRMATORY",
+  "labels": "contracts are synthetic; no market option prices were used"
+}

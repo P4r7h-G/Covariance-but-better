@@ -1,0 +1,49 @@
+{
+  "recorded_utc": "2026-12-27T12:00:11+00:00",
+  "data": "cached adjusted closes to 2015-12-31 (version 1 development period)",
+  "by_year": [
+    {
+      "year": 2010,
+      "pairs": 12,
+      "median_rho": 0.7278290036516862,
+      "max_rho": 0.8620609841167887,
+      "dispersion": 0.40383196474609606
+    },
+    {
+      "year": 2011,
+      "pairs": 13,
+      "median_rho": 0.7510164700106641,
+      "max_rho": 0.9040362052816087,
+      "dispersion": 0.5270035768116
+    },
+    {
+      "year": 2012,
+      "pairs": 13,
+      "median_rho": 0.6349128409116916,
+      "max_rho": 0.7847409978129801,
+      "dispersion": 0.25660682740137414
+    },
+    {
+      "year": 2013,
+      "pairs": 15,
+      "median_rho": 0.6121232987792653,
+      "max_rho": 0.8299070951091131,
+      "dispersion": 0.32207980898262883
+    },
+    {
+      "year": 2014,
+      "pairs": 15,
+      "median_rho": 0.6739102656073761,
+      "max_rho": 0.8530388577526711,
+      "dispersion": 0.3857639922532283
+    },
+    {
+      "year": 2015,
+      "pairs": 11,
+      "median_rho": 0.7441638671519681,
+      "max_rho": 0.8976478241257478,
+      "dispersion": 0.4185499299093512
+    }
+  ],
+  "peer_dispersion_rms": 0.39462923411147777
+}

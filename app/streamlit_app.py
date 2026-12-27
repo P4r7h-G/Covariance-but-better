@@ -395,6 +395,117 @@ def hedginglab():
                    "The ticker list was chosen with hindsight, so survivorship bias applies.")
 
 
+def phase2():
+    from covariancelab.phase2 import theory as th
+    from covariancelab.phase2.estimators import CANDIDATES, LABELS as L2
+    from covariancelab.phase2.simulate import VOLS
+    st.title("Phase II: Highly Correlated Pairs")
+    st.markdown("**Does covariance shrinkage misprice options on near-duplicate assets, and is a targeted estimator better than "
+                "estimating the spread variance directly?** This extension is separate from the version 1 study.")
+    st.subheader("Correlation sensitivity explorer")
+    st.caption(ILLUSTRATIVE.replace("with simulated inputs", "from closed-form formulas"))
+    c = st.columns(6)
+    s1 = c[0].slider("Volatility 1", 0.10, 0.60, 0.25, 0.01)
+    s2 = c[1].slider("Volatility 2", 0.10, 0.60, 0.25, 0.01)
+    rho = c[2].select_slider("True correlation", [0.5, 0.7, 0.85, 0.9, 0.95, 0.98, 0.99, 0.995, 0.999], 0.98)
+    rb = c[3].slider("Target correlation", 0.0, 0.9, 0.35, 0.05)
+    lam = c[4].slider("Shrinkage intensity", 0.0, 1.0, 0.20, 0.01)
+    tau = c[5].slider("Maturity in years", 0.05, 1.0, 0.25, 0.05)
+    v = float(th.spread_variance(s1, s2, rho))
+    vs = float(th.spread_variance(s1, s2, (1 - lam) * rho + lam * rb))
+    pr = lambda x: float(th.price_derivatives(100.0, 100.0, x, tau)[0]) * 100
+    m = st.columns(4)
+    m[0].metric("Spread volatility, true / shrunk", f"{100 * v**.5:.1f}% / {100 * vs**.5:.1f}%")
+    m[1].metric("Variance error", f"{100 * (vs / v - 1):+.0f}%")
+    m[2].metric("Price error, bp of spot", f"{pr(vs) - pr(v):+.1f}")
+    m[3].metric("Price error, % of price", f"{100 * (pr(vs) / pr(v) - 1):+.0f}%")
+    g = 1 - np.geomspace(0.5, 0.0005, 120)
+    vg, sg = th.spread_variance(s1, s2, g), th.spread_variance(s1, s2, (1 - lam) * g + lam * rb)
+    ab = np.array([pr(b) - pr(a) for a, b in zip(vg, sg)])
+    rel = 100 * ab / np.array([pr(a) for a in vg])
+    for col, y, ttl in zip(st.columns(2), (ab, rel), ("Price error, bp of spot (bounded)", "Price error, % of price (diverges if volatilities are equal)")):
+        f = go.Figure(go.Scatter(x=1 - g, y=y, line_color=RED, customdata=g, hovertemplate="correlation %{customdata:.4f}: %{y:.1f}<extra></extra>"))
+        f.update_xaxes(type="log", autorange="reversed", tickvals=[0.5, 0.1, 0.05, 0.01, 0.001], ticktext=["0.5", "0.9", "0.95", "0.99", "0.999"])
+        with col:
+            show(layout(f, 300, "True correlation", title=ttl))
+    st.caption(f"Without shrinkage, {252} days of independent Gaussian returns give a variance estimate with about "
+               f"{100 * th.sample_relative_variance(252) ** .5:.0f}% sampling error at every correlation level.")
+
+    run = next(((n, t) for n in ("phase2_research", "phase2_quick") for t in ("confirmation", "validation", "development")
+                if (Paths(n, ROOT).tables / t / "pricing_cells.parquet").exists()), None)
+    if run is None:
+        st.warning("No Phase II results found. Run: python -m covariancelab phase2 run --config configs/phase2_quick.yaml")
+        return
+    name, tag = run
+    if tag == "confirmation":
+        h = meta(name, "hypotheses_confirmation.json")
+        st.success(f"Confirmation data. Verdict: {h.get('verdict', 'see the report')}")
+    else:
+        st.warning(f"The results below use {tag} data. They are NOT confirmatory: the confirmation data have not been opened.")
+    if name == "phase2_quick":
+        st.info("Small demonstration run, too noisy for conclusions.")
+    sel = meta(name, f"analysis_{tag}.json")["selection_used"]
+    cells_ = table(name, f"{tag}/pricing_cells.parquet")
+    core = cells_[cells_.stage == "core"]
+    st.subheader("Shrinkage-induced bias and pricing error")
+    k = st.columns(4)
+    pick = lambda col, lab, vals, fmt=str: k[col].selectbox(lab, ["All", *vals], format_func=lambda x: "All" if x == "All" else fmt(x))
+    stc, reg = pick(0, "Market structure", sorted(core.structure.unique())), pick(1, "Regime (Phase II)", sorted(core.regime.unique()))
+    vr = pick(2, "Volatilities", sorted(core.vr.unique()), lambda x: "{:.0%} and {:.0%}".format(*VOLS[x]))
+    mny = k[3].selectbox("Moneyness", ["atm", "0.95", "1.05", "z-1", "z+1"], format_func={"atm": "At the money", "0.95": "0.95", "1.05": "1.05",
+                         "z-1": "One std. dev. out", "z+1": "One std. dev. in"}.get)
+    q = core[(core.moneyness == mny) & (core.reading == "native")]
+    for col, val in (("structure", stc), ("regime", reg), ("vr", vr)):
+        q = q if val == "All" else q[q[col] == val]
+    ew = f"{sel['ewma_lambda']:g}"
+    who = st.multiselect("Estimators", list(L2)[:-1], ["lw_cc", "lw_identity", "nls", "dcc", "direct_sample", "direct_garch", sel["candidate"]],
+                         format_func=L2.get)
+    out = st.radio("Measure", ["rmse_bp", "rel_rmse", "vol_pts_rmse", "var_bias_rel"], horizontal=True, format_func={
+        "rmse_bp": "RMSE, bp of spot", "rel_rmse": "RMSE, share of price", "vol_pts_rmse": "RMSE, volatility points", "var_bias_rel": "Variance bias, relative"}.get)
+    f = go.Figure()
+    for e in who:
+        y = q[q.estimator == e].groupby("rho")[out].mean()
+        f.add_scatter(x=1 - y.index, y=y, name=L2[e], customdata=y.index, hovertemplate="correlation %{customdata}: %{y:.3g}")
+    rr = np.sort(core.rho.unique())
+    f.update_xaxes(type="log", autorange="reversed", tickvals=1 - rr, ticktext=[f"{x:g}" for x in rr])
+    if out != "var_bias_rel":
+        f.update_yaxes(type="log")
+    show(layout(f, 420, "Correlation of the pair"))
+    if q.percent_unreliable.any() and out in ("rel_rmse", "vol_pts_rmse"):
+        st.caption("Cells with less than 1 bp of time value are left out: percentages mean nothing there.")
+    l, r = st.columns(2)
+    with l:
+        st.subheader("Against direct variance estimation")
+        p = table(name, f"{tag}/pricing_comparisons.csv")
+        p = p[(p.scope == "core, rho>=0.90") & (p.moneyness == "atm") & (p.reading == "native") & (p.b == sel["strongest_direct"])].sort_values("pct")
+        hide = p.pct > 1
+        same = p.same_as.map(lambda s: f" [= {L2[s]}]" if isinstance(s, str) and s else "")
+        show(forest((p.label + same)[~hide], p[~hide], [RED if a in CANDIDATES else BLUE for a in p.a[~hide]],
+                    x=f"Price RMSE vs {L2[sel['strongest_direct']]}, %"))
+        st.caption("Correlation 0.90 and above. Red: new candidates. Bracketed pairs are algebraically identical, so they count once. "
+                   "Not shown, error more than doubled: " + (", ".join(f"{a} ({pct(x)})" for a, x in zip(p.label[hide], p.pct[hide])) or "none") + ".")
+    with r:
+        st.subheader("Bias-variance decomposition")
+        d = table(name, f"{tag}/decomposition.csv")
+        e = st.selectbox("Estimator", list(dict.fromkeys(d.estimator)), index=list(dict.fromkeys(d.estimator)).index("lw_cc"), format_func=L2.get)
+        y = d[(d.stage == "core") & (d.estimator == e)].groupby("rho")[["variance", "bias2"]].mean()
+        xs = [f"{x:g}" for x in y.index]
+        show(layout(go.Figure([go.Bar(x=xs, y=y.variance, name="Variance", marker_color="#9db8d2"),
+                               go.Bar(x=xs, y=y.bias2, name="Squared bias", marker_color=RED)]).update_layout(barmode="stack"), 400,
+                    "Correlation of the pair", "Mean squared price error, bp squared"))
+    st.subheader("Hedging")
+    h = table(name, f"{tag}/hedging_comparisons.csv")
+    cst = st.select_slider("Cost (basis points)", sorted(h.cost_bps.unique()), 0.0)
+    y = h[(h.scope == "rho>=0.90") & (h.rebalance == 1) & (h.cost_bps == cst) & (h.b == sel["strongest_direct"])].sort_values("pct")
+    y = y[y.pct < 1]
+    show(forest(y.a.map(L2), y, x=f"Hedging RMSE vs {L2[sel['strongest_direct']]}, %"))
+    st.caption("Daily hedging of a synthetic option on simulated paths. Hedging error, not trading profit.")
+    f = ROOT / "reports" / "phase2" / "protocol.md"
+    if f.exists():
+        with st.expander("Pre-registered confirmation protocol"):
+            st.markdown(f.read_text(encoding="utf-8"))
+
+
 def methodology():
     st.title("Research Methodology")
     doc("methodology.md")
@@ -407,7 +518,7 @@ def limitations():
 
 PAGES = {"Overview": overview, "Derivative Explorer": explorer, "Covariance Laboratory": covlab,
          "Kalman Filter Laboratory": kalmanlab, "Model Comparison": comparison, "Hedging Laboratory": hedginglab,
-         "Research Methodology": methodology, "Limitations": limitations}
+         "Research Methodology": methodology, "Limitations": limitations, "Phase II: Correlated Pairs": phase2}
 with st.sidebar:
     st.markdown("### CovarianceLab")
     page = st.radio("Page", list(PAGES), label_visibility="collapsed", key="page")

@@ -1,0 +1,114 @@
+{
+  "run": "phase2_quick",
+  "split": "validation",
+  "tag": "validation",
+  "started_utc": "2026-12-27T12:52:27+00:00",
+  "finished_utc": "2026-12-27T12:53:00+00:00",
+  "wall_seconds": 32.951634700002614,
+  "cpu_seconds": 95.40719130000798,
+  "cells": 32,
+  "replicates": 20,
+  "blocks_run_now": 4,
+  "master_seed": 20261227,
+  "seed_rule": "SeedSequence([master_seed, 102, replicate]); cells share the draw",
+  "boundaries": "estimation window = the T days before t0; evaluation = the H days from t0",
+  "data_source": "synthetic (covariancelab.phase2.simulate)",
+  "estimators": [
+    "sample",
+    "lw_identity",
+    "lw_cc",
+    "nls",
+    "factor_pca",
+    "dcc",
+    "ds_combined",
+    "ds_price_cv",
+    "ewma_0.94",
+    "ewma_0.97",
+    "ewma_0.99",
+    "direct_sample",
+    "direct_garch",
+    "direct_ewma_0.94",
+    "direct_ewma_0.97",
+    "direct_ewma_0.99",
+    "c1_gated_log",
+    "c2_peer_eb",
+    "c3_combo",
+    "c4_kalman",
+    "c5_combo_eb",
+    "oracle"
+  ],
+  "config": {
+    "name": "phase2_quick",
+    "master_seed": 20261227,
+    "workers": 4,
+    "chunk": 5,
+    "replications": {
+      "development": 20,
+      "validation": 20
+    },
+    "peer_dispersion": 0.4,
+    "stages": {
+      "core": {
+        "structure": [
+          "factor",
+          "peers"
+        ],
+        "regime": [
+          "static",
+          "rho_switch"
+        ],
+        "rho": [
+          0.5,
+          0.9,
+          0.99,
+          0.999
+        ],
+        "vr": [
+          1.0,
+          1.5
+        ]
+      }
+    },
+    "hedge": {
+      "stages": [
+        "core"
+      ],
+      "structure": [
+        "factor"
+      ],
+      "reestimate_every": 21,
+      "rebalance": [
+        1,
+        5
+      ]
+    },
+    "analysis": {
+      "bootstrap_draws": 1000,
+      "high_rho": 0.9
+    }
+  },
+  "config_sha256": "9872454881843762ea7dc3a2ad1eeb9356e70696d16c1afc17073bec8806890a",
+  "source_sha256": "1320a868129e8050f2cd0b10c0282652dc2869f96eab6ddb84d5d176c5b73264",
+  "output": "results\\raw\\phase2_quick\\validation",
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "logical_cpus": 12,
+    "packages": {
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "arch": "9.0.0",
+      "numba": "0.68.1",
+      "matplotlib": "3.11.2",
+      "plotly": "7.3.0",
+      "streamlit": "1.69.0",
+      "pyarrow": "26.0.1",
+      "covariancelab": "0.1.0"
+    },
+    "git_commit": "d92bb0d42a9859578816b00c2bfad704295f3644a05ad62b7918eab6c8cf79ae",
+    "git_dirty": true
+  }
+}

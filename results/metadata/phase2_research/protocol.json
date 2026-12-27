@@ -1,0 +1,299 @@
+{
+  "title": "CovarianceLab Phase II: shrinkage and exchange options on highly correlated assets",
+  "primary_correlations": [
+    0.95,
+    0.98,
+    0.99
+  ],
+  "reference_correlations": [
+    0.5,
+    0.7
+  ],
+  "metric": "price RMSE of at-the-money exchange options; equal weight per core cell; mean log ratio and mean difference in bp of spot",
+  "benchmarks": [
+    {
+      "id": "direct_sample",
+      "label": "Direct sample spread variance",
+      "algebraically_identical_to": "sample"
+    },
+    {
+      "id": "lw_identity",
+      "label": "Ledoit-Wolf linear, scaled-identity target"
+    },
+    {
+      "id": "lw_cc",
+      "label": "Ledoit-Wolf linear, constant-correlation target"
+    },
+    {
+      "id": "nls",
+      "label": "Ledoit-Wolf 2020 analytical nonlinear"
+    },
+    {
+      "id": "factor_pca",
+      "label": "PCA factor (Bai-Ng count)"
+    },
+    {
+      "id": "direct_ewma_0.99",
+      "label": "Direct EWMA spread variance (0.99)",
+      "algebraically_identical_to": "ewma_0.99"
+    },
+    {
+      "id": "dcc",
+      "label": "DCC-GARCH (all-pairs composite)"
+    },
+    {
+      "id": "direct_garch",
+      "label": "Direct GARCH spread variance"
+    },
+    {
+      "id": "ds_combined",
+      "label": "Derivative-specific shrinkage (version 1 choice)"
+    },
+    {
+      "id": "ds_price_cv",
+      "label": "Derivative-specific shrinkage (block CV)"
+    },
+    {
+      "id": "oracle",
+      "label": "ORACLE true variance",
+      "infeasible": true
+    }
+  ],
+  "candidates_screened": [
+    "c1_gated_log",
+    "c2_peer_eb",
+    "c3_combo",
+    "c4_kalman",
+    "c5_combo_eb"
+  ],
+  "selection_rule": "lowest mean log ATM price RMSE across core validation cells with rho >= 0.90 (never v1 sealed test or Phase II confirmation)",
+  "primary": {
+    "a": "lw_cc",
+    "b": "direct_sample",
+    "min_absolute_bp": 5.0,
+    "min_relative": 0.1,
+    "claim": "shrinkage toward constant correlation adds a meaningful pricing error for highly correlated pairs, in every market structure, and proportionally more than for moderately correlated pairs"
+  },
+  "key_secondary": {
+    "a": "c3_combo",
+    "b": "direct_garch",
+    "min_absolute_bp": 0.5,
+    "min_relative": 0.05,
+    "equivalence_margin_relative": 0.05,
+    "tested_only_if": "primary supported",
+    "claim": "the targeted estimator beats the strongest direct variance estimate"
+  },
+  "secondary": [
+    {
+      "id": "S1",
+      "metric": "pricing",
+      "a": "lw_identity",
+      "b": "direct_sample",
+      "claim": "the other Ledoit-Wolf target also adds error"
+    },
+    {
+      "id": "S2",
+      "metric": "pricing",
+      "a": "nls",
+      "b": "direct_sample",
+      "claim": "nonlinear shrinkage also adds error"
+    },
+    {
+      "id": "S3",
+      "metric": "pricing",
+      "a": "ds_combined",
+      "b": "direct_garch",
+      "claim": "version 1's method differs from direct estimation"
+    },
+    {
+      "id": "S4",
+      "metric": "pricing",
+      "a": "dcc",
+      "b": "direct_garch",
+      "claim": "a multivariate GARCH model differs from direct estimation"
+    },
+    {
+      "id": "S5",
+      "metric": "hedging",
+      "a": "lw_cc",
+      "b": "direct_sample",
+      "claim": "shrinkage also worsens daily hedging"
+    },
+    {
+      "id": "S6",
+      "metric": "hedging",
+      "a": "c3_combo",
+      "b": "direct_garch",
+      "claim": "the targeted estimator changes daily hedging error"
+    }
+  ],
+  "inference_and_dispersion": {
+    "bootstrap_method": "percentile bootstrap CIs paired with exact percentile-inverted p-values from the same bootstrap draws (no mixing with basic or normal-approx p-values; audit item M3)",
+    "dispersion_reporting": "All primary and key-secondary simulation claims report pooled CIs PLUS per-structure, per-regime, per-cell quantiles/shares, and leave-one-regime-out / leave-one-structure-out ranges (audit item M2). Real-pair claims report pooled CIs PLUS per-category, per-pair dispersion, leave-one-pair-out ranges, and top-5 start-date concentration."
+  },
+  "multiplicity": {
+    "primary_and_key_secondary": "hierarchical gatekeeping: H2 is confirmatory only if H1 passes all three conditions at one-sided alpha = 0.05",
+    "secondary_S1_to_S6": "Holm-Bonferroni step-down adjustment on percentile-bootstrap two-sided p-values at family-wise alpha = 0.05",
+    "equivalence_H2": "TOST via 90% percentile replicate-bootstrap CI (5% each tail) and matching percentile TOST p-value within +/- 5% relative RMSE margin"
+  },
+  "decision_rules": {
+    "genuine_weakness_remedied_by_direct": "Simulation H1 supported AND real-pair H1_real supported AND H2 not meaningfully better (equivalent within +/-5% or below 0.5 bp / 5%)",
+    "genuine_weakness_plus_targeted_gain": "Simulation H1 supported AND real-pair H1_real supported AND H2 meaningfully better (>5% AND >0.5 bp, one-sided alpha=0.05)",
+    "simulation_specific_advantage": "Simulation H1 supported BUT real-pair H1_real fails on eligible high-rho pairs (2020-2026) under block_dates=12",
+    "primary_not_supported": "Simulation H1 fails (any structure below 5 bp or 10% relative, or correlation slope <= 0)",
+    "unresolved_targeted_gain": "Simulation H1 supported AND H2 90% CI straddles the +/-5% margin without establishing superiority or equivalence"
+  },
+  "audit_compliance": {
+    "M1_spread_quadrature": "Phase II simulation and real-pair runs price exchange options (K=0) via exact closed-form Margrabe formulas (verified < 3.3e-14 price / < 1.9e-13 delta vs QuantLib/mpmath). For any nonzero-strike spread option, phase2/pricing.py implements kink-split composite Gauss-Legendre quadrature (spread_call_accurate), verified < 1.6e-14 abs error vs all 720 audit mpmath references and < 1e-14 up to rho=0.9999.",
+    "M2_dispersion": "Per-structure, per-regime, per-cell, LORO/LOSO, per-category, and per-pair/LOPO dispersion reported alongside pooled CIs.",
+    "M3_bootstrap_consistency": "Both replicate bootstrap (B=10,000) and real-pair moving-block bootstrap (B=5,000; primary block_dates=12, with 6 and 15 reported) invert the exact same percentile bootstrap distribution for CIs and p-values.",
+    "m1_mc_draws": "Phase II scores closed-form Margrabe prices only (no Monte Carlo scoring). phase2/pricing.py provides per_replicate_sobol_normals keyed to (master_seed, split, cell_key, rep, role) for any future MC extension.",
+    "m2_basket_hedging": "Phase II hedges two-asset exchange options only using exact analytical Margrabe deltas (zero Levy approximation). Any future basket extension must use pathwise control-variate MC deltas.",
+    "m3_dcc_order_invariance": "Phase II DCC uses phase2/dcc.py (all-pairs composite likelihood over all N*(N-1)/2 unordered pairs with canonical column sorting), algebraically and numerically invariant to asset column permutation (< 1e-15).",
+    "m6_line_ending_hashes": "All protocol, config, and Phase II source SHA-256 hashes normalise CRLF to LF before hashing."
+  },
+  "real_pairs": {
+    "confirmation_period": [
+      "2020-01-01",
+      "2026-11-30"
+    ],
+    "config_sha256": "06c95b0386f69c982509e3c33d7b33fe698546334b257839385a47949b1276d9",
+    "data_root_sealed": "data/raw/phase2/export/sealed",
+    "split_adjustment_note": "Yahoo closes already include splits; exported CSVs set split=1.0 to avoid double-counting",
+    "variance_ratio_rule": {
+      "screen_window": [
+        "2010-07-01",
+        "2015-12-31"
+      ],
+      "k_days": 21,
+      "max_variance_ratio": 2.0,
+      "min_returns": 252,
+      "high_rho_threshold": 0.9,
+      "eligible_count": 26,
+      "eligible_high_rho_count": 6,
+      "eligible_high_rho_pairs": [
+        "NWSA/NWS",
+        "SPY/IWM",
+        "SPY/QQQ",
+        "SPY/RSP",
+        "XLE/VDE",
+        "XLK/VGT"
+      ],
+      "eligible_moderate_rho_count": 20,
+      "model_does_not_apply_count": 24,
+      "asynchronous_descriptive_count": 8,
+      "late_start_descriptive_count": 1,
+      "missing_data_count": 15,
+      "by_category": {
+        "dual_listings": {
+          "eligible": 0,
+          "eligible_high_rho": 0,
+          "eligible_moderate_rho": 0,
+          "model_does_not_apply": 4,
+          "descriptive_asynchronous": 8,
+          "descriptive_late_start": 0,
+          "missing_data": 0
+        },
+        "etf_index": {
+          "eligible": 0,
+          "eligible_high_rho": 0,
+          "eligible_moderate_rho": 0,
+          "model_does_not_apply": 4,
+          "descriptive_asynchronous": 0,
+          "descriptive_late_start": 0,
+          "missing_data": 0
+        },
+        "related_etfs": {
+          "eligible": 6,
+          "eligible_high_rho": 5,
+          "eligible_moderate_rho": 1,
+          "model_does_not_apply": 10,
+          "descriptive_asynchronous": 0,
+          "descriptive_late_start": 0,
+          "missing_data": 1
+        },
+        "same_sector": {
+          "eligible": 18,
+          "eligible_high_rho": 0,
+          "eligible_moderate_rho": 18,
+          "model_does_not_apply": 0,
+          "descriptive_asynchronous": 0,
+          "descriptive_late_start": 0,
+          "missing_data": 6
+        },
+        "share_classes": {
+          "eligible": 2,
+          "eligible_high_rho": 1,
+          "eligible_moderate_rho": 1,
+          "model_does_not_apply": 6,
+          "descriptive_asynchronous": 0,
+          "descriptive_late_start": 1,
+          "missing_data": 8
+        }
+      },
+      "rule": "Pairs with development-period (2010-07-01 to 2015-12-31, matching reports/phase2/pair_data.md) daily-to-21-day per-day spread variance ratio < 2.0, synchronous close, tradable, and >=252 returns are eligible; pairs with ratio >= 2.0 are reported separately as 'model does not apply'."
+    },
+    "index_dividend_rule": "Use total-return indices (^SP500TR, ^RUTTR) with total-return ETFs; compare price-only ETF returns against price indices (QQQ/^NDX, DIA/^DJI). Indices are untradable (variance forecasts only, no hedging).",
+    "asynchronous_dual_listings_rule": "Non-Toronto cross-time-zone dual listings (London, Europe, Sydney, Tokyo) are descriptive only (1, 5, 10, 21-day horizons side by side) and excluded from confirmatory tests.",
+    "bootstrap_draws": 5000,
+    "block_dates_reported": [
+      6,
+      12,
+      15
+    ],
+    "primary_block_dates": 12,
+    "primary": {
+      "a": "lw_cc",
+      "b": "direct_sample",
+      "stratum": "eligible_high_rho",
+      "min_absolute_bp": 5.0,
+      "min_relative": 0.1,
+      "claim": "On sealed 2020-2026 eligible high-correlation real pairs (2010-07..2015-12 screen: vr21 < 2, dev rho >= 0.90), lw_cc adds >5 bp and >10% pricing RMSE over direct_sample under 12-start block bootstrap, and proportionally more than on eligible moderate-correlation pairs."
+    },
+    "key_secondary": {
+      "a": "c3_combo",
+      "b": "direct_garch",
+      "stratum": "eligible_high_rho",
+      "min_absolute_bp": 0.5,
+      "min_relative": 0.05,
+      "claim": "On sealed 2020-2026 eligible high-correlation real pairs, the selected targeted estimator beats direct_garch by >5% and >0.5 bp."
+    }
+  },
+  "selection": {
+    "ewma_lambda": 0.99,
+    "strongest_direct": "direct_garch",
+    "strongest_matrix": "sample",
+    "candidate": "c3_combo"
+  },
+  "bootstrap_draws": 10000,
+  "config_sha256": "d43875c760d045a6f59f9828a31b790e98e147608664040e1aca38b3f9d4115c",
+  "line_endings": "all hashes computed after normalising CRLF to LF",
+  "master_seed": 20261227,
+  "seed_rule": "SeedSequence([master_seed, 103, replicate])",
+  "single_run_rule": "Confirmation seeds and sealed 2020-2026 pair prices are opened at most once after protocol_seal.json and protocol.md are committed to git; hypotheses_confirmation.json blocks any repeat run.",
+  "confirmation_replicates": 1000,
+  "expected": {
+    "primary": "supported",
+    "key_secondary": "not meaningfully better (null expected; equivalent within +/-5%)",
+    "real_pairs_primary": "supported on eligible_high_rho; model_does_not_apply reported separately"
+  },
+  "power_replicates_needed": {
+    "H1_absolute": 1,
+    "H1_relative": 1,
+    "H2_detect_margin": 86,
+    "H2_equivalence_if_equal": 120,
+    "H2_detect_1pct": 2238
+  },
+  "protocol_md_sha256": "f6a940d62b2895620cc23d4bd5c814dc2e21e4ef25d66822090d5e98a9f88913",
+  "code_sha256": {
+    "simulate.py": "f7a853f50792936133a65564a20fd0f688acb8cbb67c3b9934e34234b4ad7cfa",
+    "estimators.py": "eee1f4f44ab8334b7d19c498291852955bef71f15df1dfedc1824ee3f90375ec",
+    "run.py": "4cc83409f092c448ed4abcbd83bf8cf568be4d5a86526677c829e54ea4a4f205",
+    "analysis.py": "49327c764e64eee05f31b74faee5ca45fa51028e48035576ab58b778004e869b",
+    "protocol.py": "602690448f0530a31a4e7c9385bfaae18eec14b24bf1cf5f329a5905477f0683",
+    "theory.py": "fc909b99e40bd02d9b83cfe77c1bbe04fed2c0a8cd0f330f03f1e9ba63005982",
+    "pairs.py": "d0b3f93f6d01cf4aac89e6b2df9bd79a0c462b687104d87cc19c0660648dfb06",
+    "pricing.py": "5f21fe20760f2e860f7197f3f98493e30014d35fbc9cfa513712bfc8fb0c159f",
+    "dcc.py": "d4fe077100ab76243388319b9b4c9763ee570a681b16cb50790bf4eeec27cb46"
+  }
+}

@@ -1,0 +1,441 @@
+{
+  "period": "validation",
+  "bounds": [
+    "2016-01-01",
+    "2019-12-31"
+  ],
+  "finished_utc": "2026-12-27T14:05:16+00:00",
+  "wall_seconds": 539.0777713999851,
+  "categories": {
+    "share_classes": {
+      "status": "run",
+      "tradable": true,
+      "source": "share_classes.csv",
+      "tickers_loaded": 25,
+      "first_date": "2007-01-03",
+      "last_date": "2019-12-31",
+      "contracts": 426,
+      "pairs": 10,
+      "start_dates": 45,
+      "first": "2016-01-04",
+      "last_start": "2019-09-05",
+      "window_rho_quantiles": [
+        0.713,
+        0.859,
+        0.964,
+        0.99,
+        0.998
+      ],
+      "lopo_lw_cc_vs_direct_sample": {
+        "n_pairs": 10,
+        "share_a_better": 0.0,
+        "share_a_worse": 1.0,
+        "pair_pct_min": 0.5135942117294432,
+        "pair_pct_median": 3.821546129132241,
+        "pair_pct_max": 7.825301699625449,
+        "pair_diff_min_bp": 40.481034025258054,
+        "pair_diff_median_bp": 124.80965237707312,
+        "pair_diff_max_bp": 282.32102739221403,
+        "lopo_pct_min": 2.1307122344069604,
+        "lopo_pct_max": 2.7996442745932817
+      },
+      "lopo_candidate_vs_direct": {
+        "n_pairs": 10,
+        "share_a_better": 0.3,
+        "share_a_worse": 0.7,
+        "pair_pct_min": -0.024180082219595556,
+        "pair_pct_median": 0.011445886013974671,
+        "pair_pct_max": 0.08175813990863334,
+        "pair_diff_min_bp": -1.3875624358786993,
+        "pair_diff_median_bp": 0.44020580928304653,
+        "pair_diff_max_bp": 5.386760342673426,
+        "lopo_pct_min": 0.006670089829057035,
+        "lopo_pct_max": 0.024616534491952446
+      }
+    },
+    "related_etfs": {
+      "status": "run",
+      "tradable": true,
+      "source": "related_etfs.csv",
+      "tickers_loaded": 27,
+      "first_date": "2007-01-03",
+      "last_date": "2019-12-31",
+      "contracts": 720,
+      "pairs": 16,
+      "start_dates": 45,
+      "first": "2016-01-04",
+      "last_start": "2019-09-05",
+      "window_rho_quantiles": [
+        0.789,
+        0.896,
+        0.99,
+        0.999,
+        1.0
+      ],
+      "lopo_lw_cc_vs_direct_sample": {
+        "n_pairs": 16,
+        "share_a_better": 0.0,
+        "share_a_worse": 1.0,
+        "pair_pct_min": 0.06568839704772089,
+        "pair_pct_median": 3.1175969916462725,
+        "pair_pct_max": 16.842190135487527,
+        "pair_diff_min_bp": 1.8575422569963926,
+        "pair_diff_median_bp": 40.984583462588866,
+        "pair_diff_max_bp": 60.59202063858889,
+        "lopo_pct_min": 1.5323359535166512,
+        "lopo_pct_max": 2.166992940355708
+      },
+      "lopo_candidate_vs_direct": {
+        "n_pairs": 16,
+        "share_a_better": 0.1875,
+        "share_a_worse": 0.8125,
+        "pair_pct_min": -0.017192925346332655,
+        "pair_pct_median": 0.0057407157293292155,
+        "pair_pct_max": 0.04135878042071384,
+        "pair_diff_min_bp": -0.06836096838997996,
+        "pair_diff_median_bp": 0.06964138869384007,
+        "pair_diff_max_bp": 0.5405410028881157,
+        "lopo_pct_min": 0.003962522350223541,
+        "lopo_pct_max": 0.008727917915919203
+      }
+    },
+    "etf_index": {
+      "status": "run",
+      "tradable": false,
+      "source": "etf_index.csv",
+      "tickers_loaded": 10,
+      "first_date": "2007-01-03",
+      "last_date": "2019-12-31",
+      "contracts": 180,
+      "pairs": 4,
+      "start_dates": 45,
+      "first": "2016-01-04",
+      "last_start": "2019-09-05",
+      "window_rho_quantiles": [
+        0.989,
+        0.997,
+        0.998,
+        0.999,
+        0.999
+      ],
+      "lopo_lw_cc_vs_direct_sample": {
+        "n_pairs": 4,
+        "share_a_better": 0.0,
+        "share_a_worse": 1.0,
+        "pair_pct_min": 7.223569482742345,
+        "pair_pct_median": 14.654338438317364,
+        "pair_pct_max": 18.223382116704656,
+        "pair_diff_min_bp": 47.869651031353996,
+        "pair_diff_median_bp": 55.916825727997576,
+        "pair_diff_max_bp": 69.62148881108061,
+        "lopo_pct_min": 11.026605160781305,
+        "lopo_pct_max": 15.292034336824667
+      },
+      "lopo_candidate_vs_direct": {
+        "n_pairs": 4,
+        "share_a_better": 0.25,
+        "share_a_worse": 0.75,
+        "pair_pct_min": -0.10456169517571456,
+        "pair_pct_median": 0.0027608025724707996,
+        "pair_pct_max": 0.005088085823371502,
+        "pair_diff_min_bp": -0.8219178000208247,
+        "pair_diff_median_bp": 0.008281680761407229,
+        "pair_diff_max_bp": 0.023432004095422343,
+        "lopo_pct_min": -0.07184652924254542,
+        "lopo_pct_max": 0.0033923484675311144
+      }
+    },
+    "same_sector": {
+      "status": "run",
+      "tradable": true,
+      "source": "same_sector.csv",
+      "tickers_loaded": 40,
+      "first_date": "2007-01-03",
+      "last_date": "2019-12-31",
+      "contracts": 810,
+      "pairs": 18,
+      "start_dates": 45,
+      "first": "2016-01-04",
+      "last_start": "2019-09-05",
+      "window_rho_quantiles": [
+        0.331,
+        0.578,
+        0.762,
+        0.884,
+        0.947
+      ],
+      "lopo_lw_cc_vs_direct_sample": {
+        "n_pairs": 18,
+        "share_a_better": 0.2222222222222222,
+        "share_a_worse": 0.7777777777777778,
+        "pair_pct_min": -0.07557162663793371,
+        "pair_pct_median": 0.22553386117672136,
+        "pair_pct_max": 1.5085261181323961,
+        "pair_diff_min_bp": -8.990087503383052,
+        "pair_diff_median_bp": 19.718970779838216,
+        "pair_diff_max_bp": 63.42759457703663,
+        "lopo_pct_min": 0.14743703158251265,
+        "lopo_pct_max": 0.2207800458055944
+      },
+      "lopo_candidate_vs_direct": {
+        "n_pairs": 18,
+        "share_a_better": 0.5,
+        "share_a_worse": 0.5,
+        "pair_pct_min": -0.04156275631636763,
+        "pair_pct_median": -0.0013816707294110886,
+        "pair_pct_max": 0.03071109716172704,
+        "pair_diff_min_bp": -6.077295809471281,
+        "pair_diff_median_bp": -0.1057706023414795,
+        "pair_diff_max_bp": 1.0443114430916296,
+        "lopo_pct_min": -0.01272307516107396,
+        "lopo_pct_max": -0.007894948517759182
+      }
+    },
+    "dual_listings": {
+      "status": "run",
+      "tradable": true,
+      "source": "dual_listings.csv",
+      "tickers_loaded": 24,
+      "first_date": "2007-01-01",
+      "last_date": "2019-12-31",
+      "contracts": 180,
+      "pairs": 4,
+      "start_dates": 45,
+      "first": "2016-01-04",
+      "last_start": "2019-09-05",
+      "window_rho_quantiles": [
+        0.957,
+        0.966,
+        0.98,
+        0.991,
+        0.994
+      ],
+      "lopo_lw_cc_vs_direct_sample": {
+        "n_pairs": 4,
+        "share_a_better": 0.0,
+        "share_a_worse": 1.0,
+        "pair_pct_min": 2.082403459557989,
+        "pair_pct_median": 2.218557400378832,
+        "pair_pct_max": 2.6443988369176163,
+        "pair_diff_min_bp": 56.658388653692725,
+        "pair_diff_median_bp": 71.45811871097106,
+        "pair_diff_max_bp": 104.28642790646145,
+        "lopo_pct_min": 2.1424407390242237,
+        "lopo_pct_max": 2.3872988211949786
+      },
+      "lopo_candidate_vs_direct": {
+        "n_pairs": 4,
+        "share_a_better": 1.0,
+        "share_a_worse": 0.0,
+        "pair_pct_min": -0.052028723103867636,
+        "pair_pct_median": -0.04056592197365777,
+        "pair_pct_max": -0.03422096096083227,
+        "pair_diff_min_bp": -2.2313668825556334,
+        "pair_diff_median_bp": -1.3854571349045521,
+        "pair_diff_max_bp": -0.9493239380441132,
+        "lopo_pct_min": -0.04356015083313125,
+        "lopo_pct_max": -0.04036445236186892
+      },
+      "asynchronous_pairs_descriptive_only": 8
+    }
+  },
+  "pooled": {
+    "eligible_all": {
+      "contracts": 1170,
+      "pairs": 26,
+      "start_dates": 45,
+      "first": "2016-01-04",
+      "last_start": "2019-09-05",
+      "window_rho_quantiles": [
+        0.331,
+        0.607,
+        0.809,
+        0.975,
+        0.997
+      ],
+      "lopo_lw_cc_vs_direct_sample": {
+        "n_pairs": 26,
+        "share_a_better": 0.15384615384615385,
+        "share_a_worse": 0.8461538461538461,
+        "pair_pct_min": -0.07557162663793371,
+        "pair_pct_median": 0.26824745473168266,
+        "pair_pct_max": 4.099901334883455,
+        "pair_diff_min_bp": -8.990087503383052,
+        "pair_diff_median_bp": 19.718970779838216,
+        "pair_diff_max_bp": 121.13178330683166,
+        "lopo_pct_min": 0.20754850270259784,
+        "lopo_pct_max": 0.30977264460433984
+      },
+      "lopo_candidate_vs_direct": {
+        "n_pairs": 26,
+        "share_a_better": 0.4230769230769231,
+        "share_a_worse": 0.5769230769230769,
+        "pair_pct_min": -0.04156275631636763,
+        "pair_pct_median": 0.0006337185141358503,
+        "pair_pct_max": 0.04135878042071384,
+        "pair_diff_min_bp": -6.077295809471281,
+        "pair_diff_median_bp": 0.03464939232303266,
+        "pair_diff_max_bp": 1.0634639315470196,
+        "lopo_pct_min": -0.011445457948277449,
+        "lopo_pct_max": -0.0068225361975221555
+      }
+    },
+    "eligible_high_rho": {
+      "contracts": 270,
+      "pairs": 6,
+      "start_dates": 45,
+      "first": "2016-01-04",
+      "last_start": "2019-09-05",
+      "window_rho_quantiles": [
+        0.789,
+        0.866,
+        0.971,
+        0.996,
+        0.997
+      ],
+      "lopo_lw_cc_vs_direct_sample": {
+        "n_pairs": 6,
+        "share_a_better": 0.0,
+        "share_a_worse": 1.0,
+        "pair_pct_min": 0.06568839704772089,
+        "pair_pct_median": 1.9152880359503748,
+        "pair_pct_max": 4.099901334883455,
+        "pair_diff_min_bp": 1.8575422569963926,
+        "pair_diff_median_bp": 31.77911829958894,
+        "pair_diff_max_bp": 121.13178330683166,
+        "lopo_pct_min": 0.9840890751941276,
+        "lopo_pct_max": 2.7017855952885577
+      },
+      "lopo_candidate_vs_direct": {
+        "n_pairs": 6,
+        "share_a_better": 0.3333333333333333,
+        "share_a_worse": 0.6666666666666666,
+        "pair_pct_min": -0.002131116594287219,
+        "pair_pct_median": 0.002999612654472905,
+        "pair_pct_max": 0.04135878042071384,
+        "pair_diff_min_bp": -0.06050438601609187,
+        "pair_diff_median_bp": 0.062335520836146685,
+        "pair_diff_max_bp": 0.5405410028881157,
+        "lopo_pct_min": 0.0008517896276849513,
+        "lopo_pct_max": 0.0036805084499240692
+      }
+    },
+    "eligible_moderate_rho": {
+      "contracts": 900,
+      "pairs": 20,
+      "start_dates": 45,
+      "first": "2016-01-04",
+      "last_start": "2019-09-05",
+      "window_rho_quantiles": [
+        0.331,
+        0.584,
+        0.779,
+        0.897,
+        0.947
+      ],
+      "lopo_lw_cc_vs_direct_sample": {
+        "n_pairs": 20,
+        "share_a_better": 0.2,
+        "share_a_worse": 0.8,
+        "pair_pct_min": -0.07557162663793371,
+        "pair_pct_median": 0.22553386117672136,
+        "pair_pct_max": 1.5085261181323961,
+        "pair_diff_min_bp": -8.990087503383052,
+        "pair_diff_median_bp": 19.718970779838216,
+        "pair_diff_max_bp": 63.42759457703663,
+        "lopo_pct_min": 0.16189083467599397,
+        "lopo_pct_max": 0.2337655424081415
+      },
+      "lopo_candidate_vs_direct": {
+        "n_pairs": 20,
+        "share_a_better": 0.45,
+        "share_a_worse": 0.55,
+        "pair_pct_min": -0.04156275631636763,
+        "pair_pct_median": 0.00029346299987220714,
+        "pair_pct_max": 0.03071109716172704,
+        "pair_diff_min_bp": -6.077295809471281,
+        "pair_diff_median_bp": 0.023321549459836888,
+        "pair_diff_max_bp": 1.0634639315470196,
+        "lopo_pct_min": -0.011780010435438415,
+        "lopo_pct_max": -0.007085957260122511
+      }
+    },
+    "model_does_not_apply": {
+      "contracts": 1080,
+      "pairs": 24,
+      "start_dates": 45,
+      "first": "2016-01-04",
+      "last_start": "2019-09-05",
+      "window_rho_quantiles": [
+        0.737,
+        0.947,
+        0.989,
+        0.999,
+        1.0
+      ],
+      "lopo_lw_cc_vs_direct_sample": {
+        "n_pairs": 24,
+        "share_a_better": 0.0,
+        "share_a_worse": 1.0,
+        "pair_pct_min": 0.6946334361870292,
+        "pair_pct_median": 3.934299845460805,
+        "pair_pct_max": 18.223382116704656,
+        "pair_diff_min_bp": 4.291715120681319,
+        "pair_diff_median_bp": 54.745948435228996,
+        "pair_diff_max_bp": 173.50785366109096,
+        "lopo_pct_min": 2.04021529647319,
+        "lopo_pct_max": 2.6511470136006254
+      },
+      "lopo_candidate_vs_direct": {
+        "n_pairs": 24,
+        "share_a_better": 0.3333333333333333,
+        "share_a_worse": 0.6666666666666666,
+        "pair_pct_min": -0.10456169517571456,
+        "pair_pct_median": 0.004704379589436258,
+        "pair_pct_max": 0.08175813990863334,
+        "pair_diff_min_bp": -2.2313668825556334,
+        "pair_diff_median_bp": 0.02424282880815909,
+        "pair_diff_max_bp": 5.386760342673426,
+        "lopo_pct_min": -0.006935495856492446,
+        "lopo_pct_max": 0.017767444154372036
+      }
+    }
+  },
+  "screening_counts": {
+    "eligible": 26,
+    "model_does_not_apply": 24,
+    "missing_data": 15,
+    "descriptive_asynchronous": 8,
+    "descriptive_late_start": 1
+  },
+  "selection_used": {
+    "ewma_lambda": 0.99,
+    "strongest_direct": "direct_garch",
+    "strongest_matrix": "sample",
+    "candidate": "c3_combo"
+  },
+  "source_sha256": "3b29b901c256e8a70d8e48a2a7d509d87de5c95285e87894dbc5d1860a8e11e5",
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "logical_cpus": 12,
+    "packages": {
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "arch": "9.0.0",
+      "numba": "0.68.1",
+      "matplotlib": "3.11.2",
+      "plotly": "7.3.0",
+      "streamlit": "1.69.0",
+      "pyarrow": "26.0.1",
+      "covariancelab": "0.1.0"
+    },
+    "git_commit": "d92bb0d42a9859578816b00c2bfad704295f3644a05ad62b7918eab6c8cf79ae",
+    "git_dirty": true
+  },
+  "status": "NOT CONFIRMATORY",
+  "labels": "contracts are synthetic; no market option prices were used"
+}

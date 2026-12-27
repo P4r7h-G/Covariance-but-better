@@ -1,0 +1,185 @@
+{
+  "run": "phase2_research",
+  "split": "development",
+  "tag": "development",
+  "started_utc": "2026-12-27T12:02:33+00:00",
+  "finished_utc": "2026-12-27T12:21:55+00:00",
+  "wall_seconds": 1161.3598773999838,
+  "cpu_seconds": 9186.025612000085,
+  "cells": 311,
+  "replicates": 200,
+  "blocks_run_now": 40,
+  "master_seed": 20261227,
+  "seed_rule": "SeedSequence([master_seed, 101, replicate]); cells share the draw",
+  "boundaries": "estimation window = the T days before t0; evaluation = the H days from t0",
+  "data_source": "synthetic (covariancelab.phase2.simulate)",
+  "estimators": [
+    "sample",
+    "lw_identity",
+    "lw_cc",
+    "nls",
+    "factor_pca",
+    "dcc",
+    "ds_combined",
+    "ds_price_cv",
+    "ewma_0.94",
+    "ewma_0.97",
+    "ewma_0.99",
+    "direct_sample",
+    "direct_garch",
+    "direct_ewma_0.94",
+    "direct_ewma_0.97",
+    "direct_ewma_0.99",
+    "c1_gated_log",
+    "c2_peer_eb",
+    "c3_combo",
+    "c4_kalman",
+    "c5_combo_eb",
+    "oracle"
+  ],
+  "config": {
+    "name": "phase2_research",
+    "master_seed": 20261227,
+    "workers": 8,
+    "chunk": 5,
+    "replications": {
+      "development": 200,
+      "validation": 200
+    },
+    "peer_dispersion": 0.4,
+    "stages": {
+      "core": {
+        "structure": [
+          "equi",
+          "factor",
+          "peers"
+        ],
+        "regime": [
+          "static",
+          "student_t",
+          "sv",
+          "rho_switch"
+        ],
+        "rho": [
+          0.5,
+          0.7,
+          0.85,
+          0.9,
+          0.95,
+          0.98,
+          0.99,
+          0.995,
+          0.999
+        ],
+        "vr": [
+          1.0,
+          1.5
+        ]
+      },
+      "size": {
+        "structure": [
+          "factor"
+        ],
+        "regime": [
+          "static",
+          "sv"
+        ],
+        "rho": [
+          0.5,
+          0.9,
+          0.95,
+          0.99,
+          0.999
+        ],
+        "n": [
+          10,
+          50,
+          100
+        ]
+      },
+      "window": {
+        "structure": [
+          "factor"
+        ],
+        "regime": [
+          "static",
+          "sv",
+          "rho_switch"
+        ],
+        "rho": [
+          0.5,
+          0.9,
+          0.95,
+          0.99,
+          0.999
+        ],
+        "T": [
+          63,
+          126,
+          504
+        ]
+      },
+      "maturity": {
+        "structure": [
+          "factor"
+        ],
+        "regime": [
+          "sv",
+          "rho_switch"
+        ],
+        "rho": [
+          0.5,
+          0.9,
+          0.95,
+          0.99,
+          0.999
+        ],
+        "H": [
+          21,
+          126
+        ]
+      }
+    },
+    "hedge": {
+      "stages": [
+        "core"
+      ],
+      "structure": [
+        "factor"
+      ],
+      "reestimate_every": 21,
+      "rebalance": [
+        1,
+        5
+      ]
+    },
+    "analysis": {
+      "bootstrap_draws": 5000,
+      "high_rho": 0.9
+    }
+  },
+  "config_sha256": "d43875c760d045a6f59f9828a31b790e98e147608664040e1aca38b3f9d4115c",
+  "source_sha256": "2debb214f0925dd8221c76d8e959da3d60eeb37609b27dce0b7f7ec0a4ab2d2e",
+  "output": "results\\raw\\phase2_research\\development",
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "logical_cpus": 12,
+    "packages": {
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.9.1",
+      "statsmodels": "0.15.0",
+      "arch": "9.0.0",
+      "numba": "0.68.1",
+      "matplotlib": "3.11.2",
+      "plotly": "7.3.0",
+      "streamlit": "1.69.0",
+      "pyarrow": "26.0.1",
+      "covariancelab": "0.1.0"
+    },
+    "git_commit": "d92bb0d42a9859578816b00c2bfad704295f3644a05ad62b7918eab6c8cf79ae",
+    "git_dirty": true
+  }
+}

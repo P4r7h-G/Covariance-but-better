@@ -1,0 +1,149 @@
+# Phase II real-pair study: synthetic exchange options on real returns. No observed option price is used.
+# Open prices (up to 2019-12-31) live under data/raw/phase2/export/open/.
+# Sealed prices (2020-01-01 to 2026-11-30) live under data/raw/phase2/export/sealed/ and are NEVER read
+# unless unlocked once by `phase2 confirm` after the protocol is sealed and committed.
+name: phase2_pairs
+window: 252
+formation_days: 504
+min_formation_rho: 0.6
+horizon: 63
+step: 21
+reestimate_every: 21
+workers: 8
+max_missing: 0.01
+
+# Pre-specified variance-ratio screening rule, frozen on development-period (2010-07-01 to 2015-12-31) open data ONLY,
+# matching reports/phase2/pair_data.md. Pairs with daily-to-21-day per-day spread variance ratio < 2 are eligible for
+# model-based pricing/hedging; pairs with ratio >= 2 are reported separately as "model does not apply".
+screen:
+  period: development
+  start: 2010-07-01
+  end: 2015-12-31
+  k_days: 21
+  max_variance_ratio: 2.0
+  min_returns: 252
+  high_rho_threshold: 0.90
+
+periods:
+  development: [2011-07-01, 2015-12-31]
+  validation: [2016-01-01, 2019-12-31]
+  confirmation: [2020-01-01, 2026-11-30]
+
+# Block lengths: 6 starts covers overlapping 63-day option lives; 12-15 covers overlapping 252-day estimation windows.
+analysis:
+  bootstrap_draws: 5000
+  block_dates: [6, 12, 15]
+
+categories:
+  share_classes:
+    source: data/raw/phase2/export/open/share_classes.csv
+    sealed_source: data/raw/phase2/export/sealed/share_classes.csv
+    tradable: true
+    note: "Same company and cash flows; differences come from votes, liquidity and index membership."
+    pairs:
+      - {a: GOOGL, b: GOOG}
+      - {a: BRK-A, b: BRK-B}
+      - {a: NWSA, b: NWS}
+      - {a: FOXA, b: FOX}
+      - {a: HEI, b: HEI-A}
+      - {a: LEN, b: LEN-B}
+      - {a: BF-B, b: BF-A}
+      - {a: LBRDK, b: LBRDA}
+      - {a: UAA, b: UA}
+      - {a: CENT, b: CENTA}
+      - {a: RUSHA, b: RUSHB}
+      - {a: Z, b: ZG}
+      - {a: DISCA, b: DISCK}
+      - {a: PARA, b: PARAA}
+      - {a: RDS-A, b: RDS-B}
+      - {a: BHP, b: BBL}
+      - {a: UL, b: UN}
+
+  related_etfs:
+    source: data/raw/phase2/export/open/related_etfs.csv
+    sealed_source: data/raw/phase2/export/sealed/related_etfs.csv
+    tradable: true
+    note: "Same or near-same index, plus overlapping portfolios as moderate controls."
+    pairs:
+      - {a: SPY, b: IVV}
+      - {a: IVV, b: VOO}
+      - {a: IWM, b: VTWO}
+      - {a: QQQ, b: QQQM}
+      - {a: GLD, b: IAU}
+      - {a: MDY, b: IJH}
+      - {a: AGG, b: BND}
+      - {a: HYG, b: JNK}
+      - {a: EFA, b: VEA}
+      - {a: EEM, b: VWO}
+      - {a: VNQ, b: IYR}
+      - {a: XLK, b: VGT}
+      - {a: XLE, b: VDE}
+      - {a: SPY, b: RSP}
+      - {a: SPY, b: QQQ}
+      - {a: XLF, b: KRE}
+      - {a: SPY, b: IWM}
+
+  etf_index:
+    source: data/raw/phase2/export/open/etf_index.csv
+    sealed_source: data/raw/phase2/export/sealed/etf_index.csv
+    tradable: false
+    exclude_background: ["^GSPC", "^RUT"]
+    note: "Total-return indices (^SP500TR, ^RUTTR) match total-return ETFs; QQQ/^NDX and DIA/^DJI use price-only returns on both legs. Indices are untradable (variance forecasts only, no hedging)."
+    pairs:
+      - {a: SPY, b: "^SP500TR", price_only: false}
+      - {a: IWM, b: "^RUTTR", price_only: false}
+      - {a: QQQ, b: "^NDX", price_only: true}
+      - {a: DIA, b: "^DJI", price_only: true}
+
+  same_sector:
+    source: data/raw/phase2/export/open/same_sector.csv
+    sealed_source: data/raw/phase2/export/sealed/same_sector.csv
+    tradable: true
+    note: "Close competitors; avoids all version 1 tickers so 2020-2026 is fresh."
+    pairs:
+      - {a: V, b: MA}
+      - {a: UPS, b: FDX}
+      - {a: CSX, b: NSC}
+      - {a: USB, b: PNC}
+      - {a: LMT, b: NOC}
+      - {a: AMAT, b: LRCX}
+      - {a: TXN, b: ADI}
+      - {a: DHI, b: PHM}
+      - {a: DAL, b: UAL}
+      - {a: WM, b: RSG}
+      - {a: EQR, b: AVB}
+      - {a: XEL, b: WEC}
+      - {a: MCO, b: SPGI}
+      - {a: VLO, b: MPC}
+      - {a: F, b: GM}
+      - {a: CL, b: KMB}
+      - {a: AMGN, b: GILD}
+      - {a: MO, b: PM}
+      - {a: TGT, b: DG}
+      - {a: HES, b: MRO}
+      - {a: PXD, b: DVN}
+      - {a: COF, b: DFS}
+      - {a: CVS, b: WBA}
+      - {a: GIS, b: K}
+
+  dual_listings:
+    source: data/raw/phase2/export/open/dual_listings.csv
+    sealed_source: data/raw/phase2/export/sealed/dual_listings.csv
+    fx_file: data/raw/phase2/export/open/fx_usd.csv
+    sealed_fx_file: data/raw/phase2/export/sealed/fx_usd.csv
+    base_currency: USD
+    tradable: true
+    note: "Toronto pairs close synchronously with New York; cross-time-zone pairs (London, Europe, Sydney, Tokyo) are descriptive only."
+    pairs:
+      - {a: RY, b: RY.TO}
+      - {a: TD, b: TD.TO}
+      - {a: ENB, b: ENB.TO}
+      - {a: CNI, b: CNR.TO}
+      - {a: BP, b: BP.L}
+      - {a: HSBC, b: HSBA.L}
+      - {a: RIO, b: RIO.L}
+      - {a: SAP, b: SAP.DE}
+      - {a: ASML, b: ASML.AS}
+      - {a: NVS, b: NOVN.SW}
+      - {a: BHP, b: BHP.AX}
+      - {a: TM, b: 7203.T}

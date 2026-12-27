@@ -1,0 +1,23 @@
+{
+  "sealed_utc": "2026-12-27T14:11:12+00:00",
+  "protocol_json_sha256": "3e9b05822bc79d1dc5849fd2079d57fc1890dc76fe7ab4ec41680d9941185c7a",
+  "protocol_md_sha256": "f6a940d62b2895620cc23d4bd5c814dc2e21e4ef25d66822090d5e98a9f88913",
+  "config_sha256": {
+    "phase2_research.yaml": "d43875c760d045a6f59f9828a31b790e98e147608664040e1aca38b3f9d4115c",
+    "phase2_pairs.yaml": "06c95b0386f69c982509e3c33d7b33fe698546334b257839385a47949b1276d9"
+  },
+  "code_sha256": {
+    "simulate.py": "f7a853f50792936133a65564a20fd0f688acb8cbb67c3b9934e34234b4ad7cfa",
+    "estimators.py": "eee1f4f44ab8334b7d19c498291852955bef71f15df1dfedc1824ee3f90375ec",
+    "run.py": "4cc83409f092c448ed4abcbd83bf8cf568be4d5a86526677c829e54ea4a4f205",
+    "analysis.py": "49327c764e64eee05f31b74faee5ca45fa51028e48035576ab58b778004e869b",
+    "protocol.py": "602690448f0530a31a4e7c9385bfaae18eec14b24bf1cf5f329a5905477f0683",
+    "theory.py": "fc909b99e40bd02d9b83cfe77c1bbe04fed2c0a8cd0f330f03f1e9ba63005982",
+    "pairs.py": "d0b3f93f6d01cf4aac89e6b2df9bd79a0c462b687104d87cc19c0660648dfb06",
+    "pricing.py": "5f21fe20760f2e860f7197f3f98493e30014d35fbc9cfa513712bfc8fb0c159f",
+    "dcc.py": "d4fe077100ab76243388319b9b4c9763ee570a681b16cb50790bf4eeec27cb46"
+  },
+  "package_source_sha256": "3b29b901c256e8a70d8e48a2a7d509d87de5c95285e87894dbc5d1860a8e11e5",
+  "line_endings": "hashed with LF line endings",
+  "status": "sealed, not run"
+}

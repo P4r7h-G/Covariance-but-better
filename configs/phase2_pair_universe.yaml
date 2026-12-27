@@ -1,0 +1,141 @@
+# Candidate pairs for the Phase II real-data study.
+# Written BEFORE any of these prices were downloaded. Pairs are listed for their economic link, not for results.
+# No pair may be removed because of its correlation or an estimator's performance; only the data-quality rules below apply.
+# Ticker lists only: prices are stored under data/raw/phase2 (git-ignored) and are never redistributed.
+name: phase2_pair_universe
+start: 2007-01-01
+end: 2026-12-01                    # exclusive, the same end as version 1
+periods:                           # contracts must start AND expire inside a period; estimation windows may look back
+  development: [2009-01-01, 2015-12-31]
+  validation: [2016-01-01, 2019-12-31]
+  confirmation: [2020-01-01, 2026-11-30]
+sealed_from: 2020-01-01            # prices from this date go to a separate folder; only per-ticker checks may read them
+
+quality:                           # fixed in advance
+  max_missing: 0.01                # share of the ticker's exchange sessions, within its own life
+  max_zero_return_share: 0.10      # more unchanged closes than this marks a stale series
+  max_zero_volume_share: 0.02      # not applied to indices or exchange rates
+  jump: 0.35                       # absolute daily log return to be listed for review, never deleted automatically
+  reversal: 0.15                   # a jump this large that reverses the next day is a suspected bad print
+  adjustment_tolerance: 0.002      # rebuilt total return against the vendor's adjusted close
+
+# expect: rough economic prior written before download. near_duplicate | high | moderate
+categories:
+  share_classes:
+    note: Same company and cash flows; differences come from votes, liquidity and index membership.
+    pairs:
+      - {a: GOOGL, b: GOOG, expect: near_duplicate, why: Alphabet A and C}
+      - {a: BRK-A, b: BRK-B, expect: near_duplicate, why: Berkshire A converts into B}
+      - {a: NWSA, b: NWS, expect: near_duplicate, why: News Corp A and B}
+      - {a: FOXA, b: FOX, expect: near_duplicate, why: Fox A and B; listed 2019}
+      - {a: HEI, b: HEI-A, expect: high, why: HEICO common and A}
+      - {a: LEN, b: LEN-B, expect: high, why: Lennar A and thinner B}
+      - {a: BF-B, b: BF-A, expect: high, why: Brown-Forman B and thinner A}
+      - {a: LBRDK, b: LBRDA, expect: near_duplicate, why: Liberty Broadband C and A}
+      - {a: UAA, b: UA, expect: high, why: Under Armour A and C}
+      - {a: CENT, b: CENTA, expect: high, why: Central Garden common and A}
+      - {a: RUSHA, b: RUSHB, expect: high, why: Rush Enterprises A and thinner B}
+      - {a: Z, b: ZG, expect: near_duplicate, why: Zillow C and A}
+      - {a: DISCA, b: DISCK, expect: near_duplicate, why: Discovery A and C, ended: "2022"}
+      - {a: PARA, b: PARAA, expect: high, why: Paramount B and A, ended: "2025"}
+      - {a: RDS-A, b: RDS-B, expect: near_duplicate, why: Royal Dutch Shell A and B ADRs, ended: "2022"}
+      - {a: BHP, b: BBL, expect: high, why: BHP Ltd and Plc ADRs under one dual-listed structure, ended: "2022"}
+      - {a: UL, b: UN, expect: high, why: Unilever Plc and NV before unification, ended: "2020"}
+
+  related_etfs:
+    note: Same or near-same index, plus overlapping but different portfolios as moderate controls.
+    pairs:
+      - {a: SPY, b: IVV, expect: near_duplicate, why: both S&P 500}
+      - {a: IVV, b: VOO, expect: near_duplicate, why: both S&P 500}
+      - {a: IWM, b: VTWO, expect: near_duplicate, why: both Russell 2000}
+      - {a: QQQ, b: QQQM, expect: near_duplicate, why: both Nasdaq-100; QQQM listed 2020}
+      - {a: GLD, b: IAU, expect: near_duplicate, why: both hold gold}
+      - {a: MDY, b: IJH, expect: near_duplicate, why: both S&P MidCap 400}
+      - {a: AGG, b: BND, expect: high, why: US aggregate bonds, index versions differ}
+      - {a: HYG, b: JNK, expect: high, why: US high yield, different indices}
+      - {a: EFA, b: VEA, expect: high, why: developed markets, different indices}
+      - {a: EEM, b: VWO, expect: high, why: emerging markets; indices differ on Korea}
+      - {a: VNQ, b: IYR, expect: high, why: US real estate, different indices}
+      - {a: XLK, b: VGT, expect: high, why: US technology, different caps and breadth}
+      - {a: XLE, b: VDE, expect: near_duplicate, why: US energy, different breadth}
+      - {a: SPY, b: RSP, expect: high, why: same members, cap weight and equal weight}
+      - {a: SPY, b: QQQ, expect: moderate, why: overlapping large caps}
+      - {a: XLF, b: KRE, expect: moderate, why: financials and regional banks}
+      - {a: SPY, b: IWM, expect: moderate, why: large and small caps}
+
+  etf_index:
+    note: Fund against its index. Price indices omit dividends, so a total-return version is requested too.
+    pairs:
+      - {a: SPY, b: ^GSPC, expect: near_duplicate, why: S&P 500 price index, b_excludes_dividends: true}
+      - {a: SPY, b: ^SP500TR, expect: near_duplicate, why: S&P 500 total return}
+      - {a: QQQ, b: ^NDX, expect: near_duplicate, why: Nasdaq-100 price index, b_excludes_dividends: true}
+      - {a: QQQ, b: ^XNDX, expect: near_duplicate, why: Nasdaq-100 total return}
+      - {a: IWM, b: ^RUT, expect: near_duplicate, why: Russell 2000 price index, b_excludes_dividends: true}
+      - {a: IWM, b: ^RUTTR, expect: near_duplicate, why: Russell 2000 total return}
+      - {a: DIA, b: ^DJI, expect: near_duplicate, why: Dow Jones Industrial price index, b_excludes_dividends: true}
+      - {a: DIA, b: ^DJITR, expect: near_duplicate, why: Dow Jones Industrial total return}
+
+  same_sector:
+    note: Close competitors. Tickers in the version 1 universe are avoided so that later years have not been tested before.
+    pairs:
+      - {a: V, b: MA, expect: high, why: card networks}
+      - {a: UPS, b: FDX, expect: high, why: parcel delivery}
+      - {a: CSX, b: NSC, expect: high, why: eastern US railways}
+      - {a: USB, b: PNC, expect: high, why: large regional banks}
+      - {a: LMT, b: NOC, expect: high, why: defence contractors}
+      - {a: AMAT, b: LRCX, expect: high, why: chip equipment}
+      - {a: TXN, b: ADI, expect: high, why: analogue chips}
+      - {a: DHI, b: PHM, expect: high, why: home builders}
+      - {a: DAL, b: UAL, expect: high, why: airlines}
+      - {a: WM, b: RSG, expect: high, why: waste collection}
+      - {a: EQR, b: AVB, expect: high, why: apartment REITs}
+      - {a: XEL, b: WEC, expect: high, why: regulated utilities}
+      - {a: MCO, b: SPGI, expect: high, why: credit ratings}
+      - {a: VLO, b: MPC, expect: high, why: refiners; MPC listed 2011}
+      - {a: F, b: GM, expect: high, why: car makers; GM listed 2010}
+      - {a: CL, b: KMB, expect: moderate, why: household products}
+      - {a: AMGN, b: GILD, expect: moderate, why: biotechnology}
+      - {a: MO, b: PM, expect: moderate, why: tobacco, US and international}
+      - {a: TGT, b: DG, expect: moderate, why: discount retail}
+      - {a: HES, b: MRO, expect: high, why: oil producers, ended: "2024-2025"}
+      - {a: PXD, b: DVN, expect: high, why: shale producers, ended: "2024"}
+      - {a: COF, b: DFS, expect: high, why: card lenders, ended: "2025"}
+      - {a: CVS, b: WBA, expect: moderate, why: pharmacies, ended: "2025"}
+      - {a: GIS, b: K, expect: moderate, why: packaged food, ended: "2025"}
+
+  dual_listings:
+    note: One company on two exchanges. b is quoted in local currency and needs the exchange rate.
+    base_currency: USD
+    # ratio = ordinary shares per US-listed security, from public listing documents. It cancels in returns;
+    # it is used only to check price levels before the sealed period.
+    pairs:
+      - {a: RY, b: RY.TO, expect: near_duplicate, why: Royal Bank of Canada, same closing time, ratio: 1}
+      - {a: TD, b: TD.TO, expect: near_duplicate, why: Toronto-Dominion, same closing time, ratio: 1}
+      - {a: ENB, b: ENB.TO, expect: near_duplicate, why: Enbridge, same closing time, ratio: 1}
+      - {a: CNI, b: CNR.TO, expect: near_duplicate, why: Canadian National, same closing time, ratio: 1}
+      - {a: BP, b: BP.L, expect: near_duplicate, why: BP ADR, ratio: 6}
+      - {a: HSBC, b: HSBA.L, expect: near_duplicate, why: HSBC ADR, ratio: 5}
+      - {a: RIO, b: RIO.L, expect: near_duplicate, why: Rio Tinto Plc ADR, ratio: 1}
+      - {a: SAP, b: SAP.DE, expect: near_duplicate, why: SAP ADR, ratio: 1}
+      - {a: ASML, b: ASML.AS, expect: near_duplicate, why: ASML registered shares, ratio: 1}
+      - {a: NVS, b: NOVN.SW, expect: near_duplicate, why: Novartis ADR, ratio: 1}
+      - {a: BHP, b: BHP.AX, expect: near_duplicate, why: BHP ADR, no session overlap, ratio: 2}
+      - {a: TM, b: 7203.T, expect: near_duplicate, why: Toyota ADR, no session overlap, ratio: 10}
+
+fx:                                # value of one unit in USD
+  CAD: CADUSD=X
+  GBP: GBPUSD=X
+  EUR: EURUSD=X
+  CHF: CHFUSD=X
+  AUD: AUDUSD=X
+  JPY: JPYUSD=X
+
+exchanges:                         # local closing times; US and Toronto close together
+  US: {timezone: America/New_York, close: "16:00"}
+  TO: {timezone: America/Toronto, close: "16:00"}
+  L: {timezone: Europe/London, close: "16:30", note: closing auction ends about 16:35}
+  DE: {timezone: Europe/Berlin, close: "17:30", note: closing auction ends about 17:35}
+  AS: {timezone: Europe/Amsterdam, close: "17:30", note: closing auction ends about 17:35}
+  SW: {timezone: Europe/Zurich, close: "17:30"}
+  AX: {timezone: Australia/Sydney, close: "16:00", note: closing auction ends about 16:10}
+  T: {timezone: Asia/Tokyo, close: "15:00", note: moved to 15:30 on 2024-11-05}

@@ -1,0 +1,22 @@
+estimator,mean_log_rmse,label,pct_vs_direct_sample,same_as
+ds_price_cv,2.4090318786787064,Derivative-specific shrinkage (block CV),-0.011088248343679927,
+ds_combined,2.4153098892845986,Derivative-specific shrinkage (version 1 choice),-0.004860320836330184,
+c1_gated_log,2.4173985958763637,C1 gated log-variance shrinkage,-0.0027795937710302365,
+direct_sample,2.420182059891628,Direct sample spread variance,0.0,
+sample,2.420182059891631,Sample covariance,2.6645352591003792e-15,direct_sample
+c3_combo,2.4419228040029055,C3 log average of sample and GARCH,0.021978796100986,
+dcc,2.450782803995138,DCC-GARCH (composite likelihood),0.03107375941812466,
+c2_peer_eb,2.468542424678015,C2 empirical-Bayes shrinkage to peer pairs,0.04954880761585261,
+c5_combo_eb,2.49134207652668,C5 peer shrinkage of C3,0.07375303046900616,
+direct_garch,2.4977221680672392,Direct GARCH spread variance,0.08062557350966094,
+c4_kalman,2.4987703553309903,C4 Kalman log-variance filter on the spread,0.08175886531995635,
+nls,2.6236360139261445,Ledoit-Wolf 2020 analytical nonlinear,0.2256287210840923,
+direct_ewma_0.99,2.6332658263932163,Direct EWMA spread variance (0.99),0.23748830696833234,
+ewma_0.99,2.6332658263932953,EWMA covariance (0.99),0.23748830696843018,direct_ewma_0.99
+direct_ewma_0.97,2.997544010016368,Direct EWMA spread variance (0.97),0.7813329816242518,
+ewma_0.97,2.997544010016371,EWMA covariance (0.97),0.7813329816242565,direct_ewma_0.97
+direct_ewma_0.94,3.24278504291272,Direct EWMA spread variance (0.94),1.2764176086464296,
+ewma_0.94,3.242785042912727,EWMA covariance (0.94),1.2764176086464456,direct_ewma_0.94
+lw_identity,4.300866847697713,"Ledoit-Wolf linear, scaled-identity target",5.557994159340436,
+lw_cc,4.914015189603043,"Ledoit-Wolf linear, constant-correlation target",11.107597277084528,
+factor_pca,5.7424766328948005,PCA factor (Bai-Ng count),26.723892124668538,

@@ -1,0 +1,15 @@
+# Phase II demonstration: a few minutes at most, too small for conclusions.
+name: phase2_quick
+master_seed: 20261227
+workers: 4
+chunk: 5
+replications: {development: 20, validation: 20}
+peer_dispersion: 0.4
+stages:
+  core:
+    structure: [factor, peers]
+    regime: [static, rho_switch]
+    rho: [0.5, 0.9, 0.99, 0.999]
+    vr: [1.0, 1.5]
+hedge: {stages: [core], structure: [factor], reestimate_every: 21, rebalance: [1, 5]}
+analysis: {bootstrap_draws: 1000, high_rho: 0.9}

@@ -77,6 +77,45 @@ def _release(a):
     return 0
 
 
+def _phase2(a):
+    from .config import Paths, load_config
+    from .phase2 import protocol as pt
+    from .phase2.analysis import analyse
+    from .phase2.figures import make_figures
+    cfg = load_config(a.config)
+    P = Paths(cfg["name"])
+    prot = P.meta / "protocol.json"
+    if a.action in ("run", "analyse"):
+        sel = json.loads(prot.read_text())["selection"] if prot.exists() else None
+        for split in ([a.split] if a.split else ["development", "validation"]):
+            if a.action == "run":
+                from .phase2.run import run_split
+                run_split(cfg, split)
+            analyse(cfg, split, sel)
+            make_figures(cfg, split)
+        print("done:", P.tables)
+    elif a.action == "pairs":
+        from .phase2.pairs import run_pairs
+        sel = json.loads(prot.read_text())["selection"]
+        pcfg = load_config(a.pairs_config)
+        splits = [a.split] if a.split else ["development", "validation"]
+        out = {sp: run_pairs(pcfg, sp, sel)["categories"] for sp in splits}
+        print(json.dumps(out, indent=1, default=str))
+    elif a.action == "draft":
+        print(json.dumps(pt.draft(cfg, a.replicates, load_config(a.pairs_config)), indent=1))
+    elif a.action == "seal":
+        print(json.dumps(pt.seal(P), indent=1))
+    elif a.action == "verify":
+        print("protocol unchanged since sealing:", pt.verify(P))
+    elif a.action == "rehearse":
+        print(json.dumps(pt.rehearse(cfg), indent=1, default=str))
+    elif a.action == "confirm":
+        out = pt.confirm(cfg, load_config(a.pairs_config))
+        make_figures(cfg, "confirmation")
+        print(json.dumps(out, indent=1, default=str))
+    return 0
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="covariancelab")
     s = p.add_subparsers(dest="cmd", required=True)
@@ -100,12 +139,20 @@ def main(argv=None) -> int:
     h.add_argument("--accept-yahoo-terms", action="store_true", help="allow the opt-in yfinance download")
     h.add_argument("--sample", action="store_true", help="run on the bundled synthetic sample (offline)")
     h.set_defaults(fn=_historical)
+    f = s.add_parser("phase2", help="Phase II: shrinkage and options on highly correlated pairs")
+    f.add_argument("action", choices=["run", "analyse", "pairs", "draft", "seal", "verify", "rehearse", "confirm"],
+                   help="run = development and validation simulations; confirm = open the sealed confirmation data, once")
+    f.add_argument("--config", default="configs/phase2_quick.yaml")
+    f.add_argument("--pairs-config", default="configs/phase2_pairs.yaml")
+    f.add_argument("--replicates", type=int, default=1000, help="confirmation replicates written by `draft`")
+    f.add_argument("--split", choices=["development", "validation"])
+    f.set_defaults(fn=_phase2)
     s.add_parser("sample-data", help="regenerate data/sample").set_defaults(fn=_sample)
     s.add_parser("report", help="regenerate reports from result files").set_defaults(fn=_report)
     s.add_parser("release", help="build the release ZIP").set_defaults(fn=_release)
     a = p.parse_args(argv)
     try:
         return a.fn(a)
-    except (FileNotFoundError, RuntimeError, ConnectionError) as e:
+    except (FileNotFoundError, RuntimeError, ConnectionError, PermissionError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
