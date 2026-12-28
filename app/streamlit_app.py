@@ -104,8 +104,9 @@ def doc(name):
 
 # ---- pages -----------------------------------------------------------------------------------------
 def overview():
-    st.title("CovarianceLab")
-    st.markdown("**When does estimating a covariance matrix for a specific derivative beat estimating it well in general?**")
+    st.title("The Economics of Covariance Estimation")
+    st.markdown("**Should the estimator depend on the instrument, and can that choice be made before the outcome is observed?**")
+    st.caption("Phase I changed the estimation objective. Phase II changed the estimation problem. Phase III changed the selection decision. Saved results only; this page does not rerun the experiments.")
     r = need_results()
     p, a = table(r, "primary.csv"), meta(r, "analysis.json")
     verdict = {"supported": "Supported", "small": "Detectable, but below the practical threshold",

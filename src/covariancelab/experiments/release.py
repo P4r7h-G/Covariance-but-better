@@ -7,8 +7,8 @@ import zipfile
 from ..config import environment, find_root, now, source_hash
 
 FILES = ["README.md", "LICENSE", "pyproject.toml", "requirements.txt", ".gitignore", "data/README.md"]
-TREES = ["src", "app", "configs", "tests", "scripts", "notebooks", "reports", "data/sample", "results/tables",
-         "results/figures", "results/metadata", ".streamlit", ".github"]
+TREES = ["src", "app", "configs", "tests", "scripts", "notebooks", "reports", "docs", "assets", "data/sample",
+         "results/tables", "results/figures", "results/metadata", "results/phase3", ".streamlit", ".github"]
 SKIP_PARTS = {"__pycache__", ".ipynb_checkpoints", ".pytest_cache", "raw", "cache", "external"}
 SKIP_NAMES = {"secrets.toml"}
 
