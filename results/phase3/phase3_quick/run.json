@@ -1,0 +1,36 @@
+{
+ "name": "phase3_quick",
+ "split": "development",
+ "seed": [
+  20261228,
+  301
+ ],
+ "paths": 8,
+ "wall_seconds": 1.3936420999816619,
+ "cpu_seconds": 0.671875,
+ "config": {
+  "name": "phase3_quick",
+  "split": "development",
+  "seed": [
+   20261228,
+   301
+  ],
+  "replicates": 2,
+  "assets": [
+   10
+  ],
+  "window": 126,
+  "horizon": 21,
+  "regimes": [
+   "high_corr_pairs",
+   "factor"
+  ],
+  "books": [
+   "relative_value",
+   "mixed"
+  ],
+  "workers": 2,
+  "_path": "phase3_quick.yaml",
+  "_sha256": "bd3761c5e2cceb4fb66dd89acb242be0ab579a83ad88ce330192eb5709fde733"
+ }
+}

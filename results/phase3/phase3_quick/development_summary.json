@@ -1,0 +1,22 @@
+{
+ "mean_loss": {
+  "sample": 0.09968425851279708,
+  "ewma": 0.16346910445086865,
+  "lw": 0.2895918598352495,
+  "nonlinear": 0.11383535846227089,
+  "dcc": 0.09663725619598093,
+  "factor": 0.5288575492560691,
+  "direct_garch": 0.09361135042503577,
+  "rmt": 1.1941670057772913,
+  "direct_sample": 0.09968425851279693
+ },
+ "strongest_fixed": "direct_garch",
+ "oracle_loss": 0.07579555008188738,
+ "oracle_improvement": 0.1903166684622858,
+ "gate0_continue_selection": true,
+ "diagnostic_threshold": 0.08864045085171449,
+ "development_tpr": 1.0,
+ "development_fpr": 0.05555555555555555,
+ "diagnostic_meets_target": false,
+ "n_paths": 8
+}

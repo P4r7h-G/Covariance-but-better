@@ -1,0 +1,10 @@
+name: phase3_quick
+split: development
+seed: [20261228, 301]
+replicates: 2
+assets: [10]
+window: 126
+horizon: 21
+regimes: [high_corr_pairs, factor]
+books: [relative_value, mixed]
+workers: 2

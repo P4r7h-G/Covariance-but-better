@@ -516,9 +516,39 @@ def limitations():
     doc("limitations.md")
 
 
+def phase3():
+    st.title("Phase III: Exposure-aware estimation")
+    st.write("Phase III asks whether estimator choice should depend on the book's exposure. "
+             "Phase I and Phase II results are unchanged and are not confirmation data for this page.")
+    root = ROOT / "results" / "phase3"
+    summary = root / "phase3_development" / "development_summary.json"
+    if summary.exists():
+        s = json.loads(summary.read_text(encoding="utf-8"))
+        st.warning("Development results. These are not confirmatory.")
+        st.json({k: s[k] for k in ("strongest_fixed", "oracle_improvement", "gate0_continue_selection",
+                                   "development_tpr", "development_fpr", "diagnostic_meets_target")})
+        st.dataframe(pd.Series(s["mean_loss"], name="development primary loss"))
+    else:
+        st.info("No Phase III development results are on disk yet.")
+    conf = root / "phase3_confirmation" / "confirmation_summary.json"
+    if conf.exists():
+        st.success("Confirmation results loaded from file.")
+        st.json(json.loads(conf.read_text(encoding="utf-8")))
+    st.caption("Interactive distortion example below uses simulated inputs and is not a research result.")
+    rho = st.slider("Pair correlation", 0.0, 0.99, 0.9, key="p3rho")
+    shrink = st.slider("Shrink correlation toward 0.3", 0.0, 1.0, 0.2, key="p3sh")
+    vol = 0.2
+    true_v = 2 * vol**2 * (1 - rho)
+    shrunk = 0.3 + shrink * (rho - 0.3)
+    cand_v = 2 * vol**2 * (1 - shrunk)
+    st.write({"true_spread_variance": true_v, "shrunk_spread_variance": cand_v,
+              "relative_distortion": cand_v / true_v - 1 if true_v > 1e-10 else None})
+
+
 PAGES = {"Overview": overview, "Derivative Explorer": explorer, "Covariance Laboratory": covlab,
          "Kalman Filter Laboratory": kalmanlab, "Model Comparison": comparison, "Hedging Laboratory": hedginglab,
-         "Research Methodology": methodology, "Limitations": limitations, "Phase II: Correlated Pairs": phase2}
+         "Research Methodology": methodology, "Limitations": limitations, "Phase II: Correlated Pairs": phase2,
+         "Phase III: Exposure": phase3}
 with st.sidebar:
     st.markdown("### CovarianceLab")
     page = st.radio("Page", list(PAGES), label_visibility="collapsed", key="page")

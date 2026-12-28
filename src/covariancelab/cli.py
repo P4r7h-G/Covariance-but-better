@@ -116,6 +116,18 @@ def _phase2(a):
     return 0
 
 
+def _phase3(a):
+    from .config import load_config
+    from .phase3.run import analyse_development, run_split
+    cfg = load_config(a.config)
+    out = run_split(cfg) if a.action == "run" else None
+    if a.action == "analyse" or cfg["split"] == "development":
+        from pathlib import Path
+        target = out or Path("results/phase3") / cfg["name"]
+        print(analyse_development(target))
+    return 0
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="covariancelab")
     s = p.add_subparsers(dest="cmd", required=True)
@@ -147,6 +159,10 @@ def main(argv=None) -> int:
     f.add_argument("--replicates", type=int, default=1000, help="confirmation replicates written by `draft`")
     f.add_argument("--split", choices=["development", "validation"])
     f.set_defaults(fn=_phase2)
+    p3 = s.add_parser("phase3", help="Phase III: distortion, subspaces and estimator selection")
+    p3.add_argument("action", choices=["run", "analyse"])
+    p3.add_argument("--config", default="configs/phase3_quick.yaml")
+    p3.set_defaults(fn=_phase3)
     s.add_parser("sample-data", help="regenerate data/sample").set_defaults(fn=_sample)
     s.add_parser("report", help="regenerate reports from result files").set_defaults(fn=_report)
     s.add_parser("release", help="build the release ZIP").set_defaults(fn=_release)

@@ -1,0 +1,25 @@
+{
+ "cpu_seconds": 523.875,
+ "runs": [
+  {
+   "name": "phase3_quick",
+   "cpu_seconds": 0.671875,
+   "wall_seconds": 1.3936420999816619
+  },
+  {
+   "name": "phase3_development",
+   "cpu_seconds": 46.953125,
+   "wall_seconds": 52.516108999960124
+  },
+  {
+   "name": "phase3_validation",
+   "cpu_seconds": 38.53125,
+   "wall_seconds": 40.089267599978484
+  },
+  {
+   "name": "phase3_confirmation",
+   "cpu_seconds": 437.71875,
+   "wall_seconds": 450.17251000000397
+  }
+ ]
+}

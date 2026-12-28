@@ -1,0 +1,47 @@
+{
+ "name": "phase3_development",
+ "split": "development",
+ "seed": [
+  20261228,
+  301
+ ],
+ "paths": 1080,
+ "wall_seconds": 52.516108999960124,
+ "cpu_seconds": 46.953125,
+ "config": {
+  "name": "phase3_development",
+  "split": "development",
+  "seed": [
+   20261228,
+   301
+  ],
+  "replicates": 12,
+  "assets": [
+   10,
+   25
+  ],
+  "window": 252,
+  "horizon": 63,
+  "regimes": [
+   "independent",
+   "constant_corr",
+   "sector_block",
+   "factor",
+   "high_corr_pairs",
+   "student_t",
+   "tv_factor_vol",
+   "corr_switch",
+   "shock"
+  ],
+  "books": [
+   "relative_value",
+   "broad_market",
+   "sector",
+   "diversified",
+   "mixed"
+  ],
+  "workers": 6,
+  "_path": "phase3_development.yaml",
+  "_sha256": "56f2af2b36ca4305a3f725593dc523e3c9ecef65c6e329ae9fe4762ae128191c"
+ }
+}

@@ -32,6 +32,10 @@ A separate, pre-registered follow-up study investigates why constant-correlation
 - **Confirmatory verdict:** **genuine shrinkage weakness, remedied by direct estimation.** Constant-correlation shrinkage (`lw_cc`) induces a large, bias-dominated pricing error on ATM exchange options for highly correlated pairs in both controlled simulations (`+1,116.1%`, `+226.9 bp` vs direct sample variance) and sealed 2020–2026 real pairs (`+150.4%`, `+86.5 bp`). However, the pre-selected targeted estimator (`c3_combo`) does not meaningfully beat direct univariate GARCH (`direct_garch`): it is statistically better but below the 5% / 0.5 bp threshold in simulation (`-1.7%`, `-0.43 bp`; TOST-equivalent within ±5%) and slightly worse on sealed real pairs (`+0.9%`, `+0.49 bp`, within the ±5% margin). Estimating the spread variance directly removes the shrinkage error; version 1's gain over matrix shrinkage came from beating an unnecessarily general benchmark.
 - **Reports:** [`reports/phase2/`](reports/phase2/) — see [Confirmation report](reports/phase2/confirmation.md), [Phase II limitations](reports/phase2/limitations.md), [Pre-registered protocol](reports/phase2/protocol.md), [Theory](reports/phase2/theory.md), [Real-pair data](reports/phase2/pair_data.md), and [Version 1 audit](reports/phase2/audit.md).
 
+## Phase III: Exposure-aware estimation
+
+Phase III asks whether the estimator can be chosen from the book's exposure. On the locked variance-forecast loss, a ridge selector reduced confirmation error by 5.7% relative to direct GARCH, but the confidence interval does not clear the full 5% threshold. The distortion detector failed. See [`reports/phase3_research_report.md`](reports/phase3_research_report.md) and [`reports/phase3_limitations.md`](reports/phase3_limitations.md).
+
 ## Read next
 
 | Document | For |

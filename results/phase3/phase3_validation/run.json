@@ -1,0 +1,47 @@
+{
+ "name": "phase3_validation",
+ "split": "validation",
+ "seed": [
+  20261228,
+  302
+ ],
+ "paths": 1080,
+ "wall_seconds": 40.089267599978484,
+ "cpu_seconds": 38.53125,
+ "config": {
+  "name": "phase3_validation",
+  "split": "validation",
+  "seed": [
+   20261228,
+   302
+  ],
+  "replicates": 12,
+  "assets": [
+   10,
+   25
+  ],
+  "window": 252,
+  "horizon": 63,
+  "regimes": [
+   "independent",
+   "constant_corr",
+   "sector_block",
+   "factor",
+   "high_corr_pairs",
+   "student_t",
+   "tv_factor_vol",
+   "corr_switch",
+   "shock"
+  ],
+  "books": [
+   "relative_value",
+   "broad_market",
+   "sector",
+   "diversified",
+   "mixed"
+  ],
+  "workers": 6,
+  "_path": "phase3_validation.yaml",
+  "_sha256": "d42fc32f1b9b4573ef579e4c746cb374c3dd5524961bd8413b617045746d0fd5"
+ }
+}

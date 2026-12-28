@@ -1,0 +1,20 @@
+{
+ "strongest_fixed": "direct_garch",
+ "fixed_loss": 0.18589015745361404,
+ "oracle_loss": 0.13446304846588875,
+ "oracle_label": "non-deployable hindsight oracle",
+ "n_paths": 5400,
+ "diagnostic_role": "uncertainty_indicator",
+ "selector": "B",
+ "selector_loss": 0.1753658607040302,
+ "relative_improvement": 0.05661567505105802,
+ "ci95": [
+  0.04735730925485697,
+  0.06578421698283693
+ ],
+ "H3_supported": true,
+ "H3_interval_supports_5pct": false,
+ "diagnostic_tpr": 0.2834890965732087,
+ "diagnostic_fpr": 0.0572098152743314,
+ "H1_supported": false
+}
